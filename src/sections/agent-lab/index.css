@@ -1,0 +1,86 @@
+.animate-duck {
+  offset-path: path('M 0 0 C 30 30 22 -20 0 0 Z');
+  offset-rotate: 0deg;
+  offset-anchor: 0 0;
+  animation: animate-duck 4.5s linear infinite;
+}
+
+.animate-ducks {
+  offset-path: path('M 0 0 C 5 5 11 -10 0 0 Z');
+  offset-rotate: 0deg;
+  offset-anchor: 0 0;
+  animation: animate-duck 4.5s linear 0.5s infinite;
+}
+
+.animate-duck-vertical {
+  offset-path: path('M 0 0 C 0 30 0 -20 0 0 Z');
+  offset-rotate: 0deg;
+  offset-anchor: 0 0;
+  animation: animate-duck-vertical 6s ease-in-out infinite;
+}
+
+@keyframes animate-duck-vertical {
+  0% {
+    offset-distance: 0%;
+  }
+
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 32s linear infinite;
+}
+
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+@keyframes animate-duck {
+  100% {
+    offset-distance: 100%;
+    transform: translateZ(0);
+  }
+}
+
+.animate-scalc {
+  animation: animate-scalc 4.5s linear infinite;
+}
+
+@keyframes animate-scalc {
+
+  0%,
+  100% {
+    transform: scale(0.85);
+  }
+
+  25% {
+    transform: scale(0.95);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+
+  75% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes scroll-loop-left {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
