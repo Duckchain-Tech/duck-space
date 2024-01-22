@@ -1,0 +1,179 @@
+<svg viewBox="0 0 1177 1920" fill="none"
+    xmlns="http://www.w3.org/2000/svg">
+    <circle cx="909" cy="1356" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5s" repeatCount="indefinite"/>
+        <animateMotion dur="5s" repeatCount="indefinite" path="M0 0 L0 140" />
+    </circle>
+    <circle cx="532" cy="1363" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.5s" repeatCount="indefinite"/>
+        <animateMotion dur="4.5s" repeatCount="indefinite" path="M0 0 L0 122" />
+    </circle>
+    <circle cx="403" cy="1483" r="12" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="3.5s" repeatCount="indefinite"/>
+        <animateMotion dur="3.5s" repeatCount="indefinite" path="M0 0 L0 164" />
+    </circle>
+    <circle cx="710" cy="1093" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.3s" repeatCount="indefinite"/>
+        <animateMotion dur="4.3s" repeatCount="indefinite" path="M0 0 L0 129" />
+    </circle>
+    <circle cx="916" cy="1126" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5s" repeatCount="indefinite"/>
+        <animateMotion dur="5s" repeatCount="indefinite" path="M0 0 L0 127" />
+    </circle>
+    <circle cx="1038" cy="1086" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.35s" repeatCount="indefinite"/>
+        <animateMotion dur="4.35s" repeatCount="indefinite" path="M0 0 L0 120" />
+    </circle>
+    <circle cx="1170" cy="1168" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.15s" repeatCount="indefinite"/>
+        <animateMotion dur="4.15s" repeatCount="indefinite" path="M0 0 L0 180" />
+    </circle>
+    <circle cx="1080" cy="1379" r="10" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5.5s" repeatCount="indefinite"/>
+        <animateMotion dur="5.5s" repeatCount="indefinite" path="M0 0 L0 120" />
+    </circle>
+    <circle cx="579" cy="1910" r="10" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.15s" repeatCount="indefinite"/>
+        <animateMotion dur="4.15s" repeatCount="indefinite" path="M0 0 L0 129" />
+    </circle>
+    <circle cx="759" cy="1311" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.05s" repeatCount="indefinite"/>
+        <animateMotion dur="4.05s" repeatCount="indefinite" path="M0 0 L0 146" />
+    </circle>
+    <circle cx="865.5" cy="1603.5" r="11.5" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5s" repeatCount="indefinite"/>
+        <animateMotion dur="5s" repeatCount="indefinite" path="M0 0 L0 127" />
+    </circle>
+    <circle cx="625" cy="1150" r="11" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5.2s" repeatCount="indefinite"/>
+        <animateMotion dur="5.2s" repeatCount="indefinite" path="M0 0 L0 120" />
+    </circle>
+    <circle cx="475" cy="1093" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.65s" repeatCount="indefinite"/>
+        <animateMotion dur="4.65s" repeatCount="indefinite" path="M0 0 L0 140" />
+    </circle>
+    <circle cx="260.5" cy="1084.5" r="12.5" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.95s" repeatCount="indefinite" />
+        <animateMotion dur="4.95s" repeatCount="indefinite" path="M0 0 L0 133" />
+    </circle>
+    <circle cx="455" cy="1203" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5.1s" repeatCount="indefinite"/>
+        <animateMotion dur="5.1s" repeatCount="indefinite" path="M0 0 L0 178" />
+    </circle>
+    <circle cx="319" cy="1203" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.5s" repeatCount="indefinite"/>
+        <animateMotion dur="4.5s" repeatCount="indefinite" path="M0 0 L0 164" />
+    </circle>
+    <circle cx="403" cy="1372" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.7s" repeatCount="indefinite"/>
+        <animateMotion dur="4.7s" repeatCount="indefinite" path="M0 0 L0 136" />
+    </circle>
+    <circle cx="147.5" cy="1344.5" r="13.5" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.52s" repeatCount="indefinite"/>
+        <animateMotion dur="4.52s" repeatCount="indefinite" path="M0 0 L0 120" />
+    </circle>
+    <circle cx="49.5" cy="1525.5" r="12.5" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.15s" repeatCount="indefinite"/>
+        <animateMotion dur="4.15s" repeatCount="indefinite" path="M0 0 L0 147" />
+    </circle>
+    <circle cx="352" cy="1564" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.25s" repeatCount="indefinite"/>
+        <animateMotion dur="4.25s" repeatCount="indefinite" path="M0 0 L0 155" />
+    </circle>
+    <circle cx="522" cy="1604" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.45s" repeatCount="indefinite"/>
+        <animateMotion dur="4.45s" repeatCount="indefinite" path="M0 0 L0 147" />
+    </circle>
+    <circle cx="363.5" cy="1768.5" r="4.5" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.75s" repeatCount="indefinite"/>
+        <animateMotion dur="4.75s" repeatCount="indefinite" path="M0 0 L0 188" />
+    </circle>
+    <circle cx="814.5" cy="1694.5" r="4.5" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.25s" repeatCount="indefinite" />
+        <animateMotion dur="4.25s" repeatCount="indefinite" path="M0 0 L0 161" />
+    </circle>
+    <circle cx="511.5" cy="1757.5" r="10.5" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.4s" repeatCount="indefinite"/>
+        <animateMotion dur="4.4s" repeatCount="indefinite" path="M0 0 L0 165" />
+    </circle>
+    <circle cx="606" cy="1710" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.8s" repeatCount="indefinite"/>
+        <animateMotion dur="4.8s" repeatCount="indefinite" path="M0 0 L0 125" />
+    </circle>
+    <circle cx="745" cy="1773" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5.23s" repeatCount="indefinite"/>
+        <animateMotion dur="5.23s" repeatCount="indefinite" path="M0 0 L0 120" />
+    </circle>
+    <circle cx="536" cy="1490" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.77s" repeatCount="indefinite" />
+        <animateMotion dur="4.77s" repeatCount="indefinite" path="M0 0 L0 143" />
+    </circle>
+    <circle cx="574" cy="1300" r="12" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5.25s" repeatCount="indefinite"/>
+        <animateMotion dur="5.25s" repeatCount="indefinite" path="M0 0 L0 129" />
+    </circle>
+    <circle cx="119" cy="1086" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.635s" repeatCount="indefinite"/>
+        <animateMotion dur="4.635s" repeatCount="indefinite" path="M0 0 L0 120" />
+    </circle>
+    <circle cx="1070" cy="1767" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.235s" repeatCount="indefinite"/>
+        <animateMotion dur="4.235s" repeatCount="indefinite" path="M0 0 L0 125" />
+    </circle>
+    <circle cx="968" cy="1496" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.915s" repeatCount="indefinite"/>
+        <animateMotion dur="4.915s" repeatCount="indefinite" path="M0 0 L0 128" />
+    </circle>
+    <circle cx="666" cy="1575" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.75s" repeatCount="indefinite"/>
+        <animateMotion dur="4.75s" repeatCount="indefinite" path="M0 0 L0 121" />
+    </circle>
+    <circle cx="7.49219" cy="1071.95" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.25s" repeatCount="indefinite"/>
+        <animateMotion dur="4.25s" repeatCount="indefinite" path="M0 0 L0 132" />
+    </circle>
+    <circle cx="168.391" cy="970.203" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.65s" repeatCount="indefinite"/>
+        <animateMotion dur="4.65s" repeatCount="indefinite" path="M0 0 L0 127" />
+    </circle>
+    <circle cx="987.5" cy="924.5" r="12.5" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5.85s" repeatCount="indefinite"/>
+        <animateMotion dur="5.85s" repeatCount="indefinite" path="M0 0 L0 165" />
+    </circle>
+    <circle cx="593.016" cy="893.734" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.64s" repeatCount="indefinite"/>
+        <animateMotion dur="4.64s" repeatCount="indefinite" path="M0 0 L0 176" />
+    </circle>
+    <circle cx="848" cy="769.781" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5.23s" repeatCount="indefinite"/>
+        <animateMotion dur="5.23s" repeatCount="indefinite" path="M0 0 L0 116" />
+    </circle>
+    <circle cx="49" cy="320.266" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.225s" repeatCount="indefinite"/>
+        <animateMotion dur="4.225s" repeatCount="indefinite" path="M0 0 L0 110" />
+    </circle>
+    <circle cx="225.781" cy="817.578" r="12" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.15s" repeatCount="indefinite"/>
+        <animateMotion dur="4.15s" repeatCount="indefinite" path="M0 0 L0 143" />
+    </circle>
+    <circle cx="102.594" cy="872.242" r="10" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5.5s" repeatCount="indefinite"/>
+        <animateMotion dur="5.5s" repeatCount="indefinite" path="M0 0 L0 130" />
+    </circle>
+    <circle cx="602" cy="813" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.35s" repeatCount="indefinite"/>
+        <animateMotion dur="4.35s" repeatCount="indefinite" path="M0 0 L0 169" />
+    </circle>
+    <circle cx="1094.29" cy="665.562" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.95s" repeatCount="indefinite"/>
+        <animateMotion dur="4.95s" repeatCount="indefinite" path="M0 0 L0 173" />
+    </circle>
+    <circle cx="542.609" cy="297" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="5.3s" repeatCount="indefinite"/>
+        <animateMotion dur="5.3s" repeatCount="indefinite" path="M0 0 L0 192" />
+    </circle>
+    <circle cx="1096.44" cy="7.65625" r="7" fill="white">
+        <animate attributeName="opacity" values="0;1;0" dur="4.35s" repeatCount="indefinite"/>
+        <animateMotion dur="4.35s" repeatCount="indefinite" path="M0 0 L0 167"/>
+    </circle>
+</svg>
