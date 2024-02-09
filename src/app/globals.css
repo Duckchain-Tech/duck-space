@@ -1,0 +1,45 @@
+@import 'tailwindcss/base';
+
+@import 'tailwindcss/components';
+@import '../components/Button/index.css';
+@import '../components/Input/index.css';
+@import '../components/Modal/index.css';
+
+@import 'tailwindcss/utilities';
+
+
+html {
+  scroll-behavior: smooth;
+
+}
+
+.container {
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+@layer base {
+  .scrollbar-hidden::-webkit-scrollbar {
+    @apply h-0 w-0;
+  }
+
+  .m-container {
+    @apply mx-auto max-w-[1240px] px-6 md:px-5;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+}
+
+@font-face {
+  font-family: 'Exo2';
+  font-weight: 900;
+  src: url('./assets/Exo2-Black.otf') format('opentype');
+}
+
+@font-face {
+  font-family: 'Exo2';
+  font-weight: 800;
+  src: url('./assets/Exo2-ExtraBold.otf') format('opentype');
+}

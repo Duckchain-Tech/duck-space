@@ -1,0 +1,458 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:xbrli="http://www.xbrl.org/2003/instance" xmlns:iso4217="http://www.xbrl.org/2003/iso4217" xmlns:xbrldi="http://xbrl.org/2006/xbrldi" xmlns:link="http://www.xbrl.org/2003/linkbase" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ix="http://www.xbrl.org/2013/inlineXBRL" xmlns:mica="https://www.esma.europa.eu/taxonomy/2025-03-31/mica/" xmlns:ixt4="http://www.xbrl.org/inlineXBRL/transformation/2020-02-12" xmlns:utr="http://www.xbrl.org/2009/utr" xml:lang="en">
+  <head>
+    <title>
+      DuckChain   MiCAR White Paper
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+
+    <style type="text/css">
+      /* Base styles with DuckChain branding */
+      @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&amp;display=swap');
+
+      :root {
+        --primary-color: #FFDA00;
+        --secondary-color: #000000;
+        --accent-color: #FFB800;
+        --text-color: #333333;
+        --background-light: #FFFFFF;
+        --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+        --font-family: 'Exo 2', sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #FFDA00 0%, #FFB800 100%);
+        color: var(--text-color);
+        font-family: var(--font-family);
+        margin: 0;
+        line-height: 1.6;
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      body,
+      table {
+        font-size: 16px;
+      }
+
+      p,
+      span,
+      div,
+      td,
+      th {
+        color: var(--text-color);
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: var(--font-family);
+        color: var(--secondary-color);
+        margin-top: 2rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.3;
+        font-weight: 600;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        letter-spacing: -0.5px;
+        background: var(--gradient-primary);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      h2 {
+        font-size: 2rem;
+        letter-spacing: -0.3px;
+        border-bottom: 3px solid var(--primary-color);
+        padding-bottom: 0.5rem;
+      }
+
+      .cover-title {
+        font-family: var(--font-family);
+        font-size: 3.5em;
+        font-weight: 800;
+        margin: 1rem 0;
+        background: linear-gradient(135deg, #000000 0%, #333333 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        letter-spacing: -0.02em;
+        text-align: center;
+      }
+
+      .section-title {
+        color: var(--secondary-color);
+        font-size: 1.4em;
+        font-weight: bold;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        border-bottom: 3px solid var(--primary-color);
+        padding-bottom: 0.5rem;
+      }
+
+      .cover-page {
+        min-height: 90vh;
+        position: relative;
+        overflow: hidden;
+        margin: 1rem auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: calc(100% - 2rem);
+        max-width: 210mm;
+        padding: 2.5rem;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-sizing: border-box;
+      }
+
+      .logo {
+        width: 200px;
+        height: auto;
+        margin-bottom: 2rem;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        transition: transform 0.3s ease;
+      }
+
+      .logo:hover {
+        transform: scale(1.05);
+      }
+
+      .notification-date {
+        font-family: var(--font-family);
+        display: inline-block;
+        background: rgba(255, 218, 0, 0.2);
+        padding: 0.8rem 1.5rem;
+        border-radius: 50px;
+        margin: 1.5rem 0;
+        font-weight: 500;
+        color: #000;
+      }
+
+      .compliance-notice {
+        text-align: center;
+        margin-top: 4rem;
+        opacity: 0.7;
+      }
+
+      .compliance-notice p {
+        margin: 0.2rem 0;
+        font-size: 0.8rem;
+        color: #555;
+      }
+
+      .compliance-statements {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .compliance-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 15px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        border-left: 4px solid #FFDA00;
+        transition: transform 0.3s ease;
+      }
+
+      .compliance-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .compliance-card p {
+        margin: 0;
+        line-height: 1.6;
+        color: #444;
+      }
+
+      .section {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        width: calc(100% - 2rem);
+        max-width: 210mm;
+        margin: 1rem auto;
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-sizing: border-box;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        scroll-margin-top: 2rem;
+      }
+
+      .section:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .section h2 {
+        color: var(--secondary-color);
+        font-size: 1.4em;
+        font-weight: bold;
+        margin-top: 30px;
+        margin-bottom: 15px;
+        border-bottom: 3px solid var(--primary-color);
+        padding-bottom: 0.5rem;
+      }
+
+      .divider {
+        display: none;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin: 1.5rem 0;
+        background: var(--background-light);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      th,
+      td {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 12px 15px;
+        color: var(--text-color);
+      }
+
+      th {
+        background-color: var(--primary-color);
+        font-weight: 600;
+        text-align: left;
+        color: var(--secondary-color);
+      }
+
+      tr:hover td {
+        background-color: rgba(255, 218, 0, 0.05);
+      }
+
+      .toc {
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        margin: 1rem auto;
+        max-width: 210mm;
+        width: calc(100% - 2rem);
+        padding: 2.5rem;
+        border-radius: 20px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        box-sizing: border-box;
+      }
+
+      .toc ol {
+        list-style-type: none;
+        padding-left: 2rem;
+      }
+
+      .toc ol .toc-section-entry {
+        font-weight: bold;
+        margin: 1.2rem 0;
+      }
+
+      .toc .toc-section-entry ol {
+        list-style-type: none;
+        font-weight: normal;
+        padding-left: 20px;
+      }
+
+      .toc .toc-section-entry ol li {
+        margin: 0.5rem 0;
+      }
+
+      .toc a {
+        color: var(--text-color);
+        text-decoration: none;
+        transition: color 0.2s ease, padding-left 0.2s ease;
+        display: block;
+        padding: 0.5rem 0;
+      }
+
+      .toc a:hover {
+        color: var(--accent-color);
+        padding-left: 0.5rem;
+      }
+
+      .warning-notice {
+        margin-top: 1rem;
+        background-color: #fafafa;
+        border-left: 4px solid #FFDA00;
+        padding: 1rem;
+      }
+
+      .item-entry {
+        margin: 0.8rem 0;
+        line-height: 1.6;
+      }
+
+      .item-title {
+        font-weight: bold;
+        color: black;
+        display: inline;
+      }
+
+      .toc-section-entry {
+        margin-top: 1.2rem;
+      }
+
+      .taxonomy-group {
+        margin-left: 1rem;
+        padding-left: 1rem;
+        border-left: 2px solid #f0f0f0;
+      }
+
+      @media (max-width: 768px) {
+        body,
+        table {
+          font-size: 14px;
+        }
+
+        .section,
+        .cover-page,
+        .toc {
+          margin: 1rem;
+          padding: 1.5rem;
+        }
+
+        .cover-title {
+          font-size: 2.5em;
+        }
+
+        .logo {
+          max-width: 180px;
+        }
+
+        .compliance-statements {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media print {
+        body {
+          background-color: white;
+        }
+
+        .section,
+        .cover-page {
+          box-shadow: none;
+          margin: 0;
+          padding: 2cm;
+          border: none;
+          background: none;
+        }
+
+        .divider {
+          background: #000000;
+          opacity: 0.2;
+        }
+      }
+    </style>
+
+
+  </head>
+
+  <body>
+    <div class="cover-page section">
+
+      <img src="https://gmzkvmqnafyxuswejrll.supabase.co/storage/v1/object/public/micar-assets/logos/2833138a-5473-4ba4-8c0d-e6c8292cdff2/ad1e1f37-005b-4b7d-b181-6ca182fc5a01.png" alt="Company Logo" class="logo"/>
+
+      <h1 class="cover-title">
+        DuckChain   MiCAR White
+        Paper
+      </h1>
+      <div class="compliance-notice">
+        <p>IN ACCORDANCE WITH</p>
+        <p>TITLE II OF REGULATION (EU) 2023/1114</p>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="section toc">
+      <h2 class="section-title">Table of Contents</h2>
+      <ol>
+
+        <li class="toc-section-entry" style="font-weight: bold; list-style: none">
+          <a href="#section-A">A. Information about the Person Seeking Admission to Trading</a>
+          <ol style="list-style-type: none; padding-left: 20px">
+
+            <li>
+              <a href="#Template_A1">A.1 Name</a>
+            </li>
+
+            <li>
+              <a href="#Template_A5">A.5 Registration Date</a>
+            </li>
+
+            <li>
+              <a href="#Template_A6">A.6 Legal entity identifier</a>
+            </li>
+
+            <li>
+              <a href="#Template_A7">A.7 Another identifier required pursuant to applicable national law</a>
+            </li>
+
+            <li>
+              <a href="#Template_A8">A.8 Contact telephone number</a>
+            </li>
+
+            <li>
+              <a href="#Template_A9">A.9 E-mail address</a>
+            </li>
+
+            <li>
+              <a href="#Template_A10">A.10 Response Time (Days)</a>
+            </li>
+
+            <li>
+              <a href="#Template_A12">A.12 Members of the Management body</a>
+            </li>
+
+            <li>
+              <a href="#Template_A13">A.13 Business Activity</a>
+            </li>
+
+            <li>
+              <a href="#Template_A15">A.15 Newly Established</a>
+            </li>
+
+            <li>
+              <a href="#Template_A17">A.17 Financial condition since registration</a>
+            </li>
+
+          </ol>
+        </li>
+
+        <li class="toc-section-entry" style="font-weight: bold; list-style: none">
+          <a href="#section-B">B. Information about the issuer, if different from the offeror or person seeking admission to trading</a>
+          <ol style="list-style-type: none; padding-left: 20px">
+
+            <li>
+              <a href="#Template_B1">B.1 Issuer Information</a>
+            </li>
+
+          </ol>
+        </li>
+
+        <li class="toc-section-entry" style="font-weight: bold; list-style: none">
+          <a href="#section-D">D. Information about the Crypto-Asset Project</a>
+          <ol style="list-style-type: none; padding-left: 20px">
+
+            <li>
+              <a href="#Template_D1">D.1 Crypto-asset project name</a>
+            </li>
+
