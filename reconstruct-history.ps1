@@ -442,3 +442,447 @@ NEXT_PUBLIC_TONCONNECT_MANIFEST=/tonconnect-manifest.json
 
 ## Planned routes
 
+- community
+- ecosystem
+- events
+- duck
+- stake
+- airdrop
+- agent-lab
+"@
+        }
+    }
+    [ordered]@{
+        Seq = 9
+        Phase = 'Homepage buildout'
+        Date = '2024-05-07T10:28:00+08:00'
+        Author = 'Primary'
+        Message = 'feat: build home masthead and background sections'
+        Seed = @(
+            'src/sections/home/Masthead',
+            'src/sections/home/Background',
+            'src/sections/images'
+        )
+    }
+    [ordered]@{
+        Seq = 10
+        Phase = 'Homepage buildout'
+        Date = '2024-05-16T21:16:00+08:00'
+        Author = 'Secondary1'
+        Message = 'feat: add home airship and cloud scenes'
+        Seed = @(
+            'src/sections/home/Airship',
+            'src/sections/home/Cloud'
+        )
+    }
+    [ordered]@{
+        Seq = 11
+        Phase = 'Homepage buildout'
+        Date = '2024-05-28T14:49:00+08:00'
+        Author = 'Primary'
+        Message = 'feat: add tons, friends, and spacecraft sections'
+        Seed = @(
+            'src/sections/home/Tons',
+            'src/sections/home/Friends',
+            'src/sections/home/Spacecraft'
+        )
+    }
+    [ordered]@{
+        Seq = 12
+        Phase = 'Homepage buildout'
+        Date = '2024-06-18T16:05:00+08:00'
+        Author = 'Primary'
+        Message = 'docs: document homepage content dependencies'
+        Seed = @(
+            'public/micar'
+        )
+        Generate = {
+            Write-RepoFile -RelativePath 'docs/homepage-content.md' -Content @"
+# Homepage Content Notes
+
+## Visual dependencies
+
+- Hero and background sections depend on SVG and PNG assets stored under `src/sections/home`.
+- Shared token and brand art are stored in `src/sections/images`.
+- Compliance and public policy references live under `public/micar`.
+
+## Editing guidance
+
+- Keep copy updates in docs first, then mirror the text inside React sections.
+- Avoid renaming image files unless route imports are updated in the same change.
+"@
+            Write-RepoFile -RelativePath 'scripts/check-static-assets.ps1' -Content @"
+param(
+    [string]$RepoPath = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+)
+
+$ErrorActionPreference = 'Stop'
+
+$required = @(
+    'public/duck.json',
+    'public/tonconnect-manifest.json',
+    'public/micar/DuckChain_MiCAR_WP.html'
+)
+
+foreach ($relative in $required) {
+    $target = Join-Path $RepoPath ($relative -replace '/', '\')
+    if (-not (Test-Path -LiteralPath $target)) {
+        throw "Missing static asset: $relative"
+    }
+}
+
+Write-Host 'Static asset baseline looks complete.'
+"@
+        }
+    }
+    [ordered]@{
+        Seq = 13
+        Phase = 'Site chrome and info pages'
+        Date = '2024-07-09T09:52:00+08:00'
+        Author = 'Primary'
+        Message = 'feat: add shared header and footer navigation'
+        Seed = @(
+            'src/sections/common/Header',
+            'src/sections/common/Footer',
+            'src/sections/layout.tsx'
+        )
+    }
+    [ordered]@{
+        Seq = 14
+        Phase = 'Site chrome and info pages'
+        Date = '2024-07-18T18:27:00+08:00'
+        Author = 'Secondary2'
+        Message = 'feat: add community hub sections'
+        Seed = @(
+            'src/app/community/page.tsx',
+            'src/sections/community'
+        )
+    }
+    [ordered]@{
+        Seq = 15
+        Phase = 'Site chrome and info pages'
+        Date = '2024-08-06T15:14:00+08:00'
+        Author = 'Primary'
+        Message = 'feat: add ecosystem overview sections'
+        Seed = @(
+            'src/app/ecosystem/page.tsx',
+            'src/sections/ecosystem'
+        )
+    }
+    [ordered]@{
+        Seq = 16
+        Phase = 'Site chrome and info pages'
+        Date = '2024-08-26T20:41:00+08:00'
+        Author = 'Primary'
+        Message = 'docs: add route inventory and content checklist'
+        Generate = {
+            Write-RepoFile -RelativePath 'docs/routes.md' -Content @"
+# Route Inventory
+
+## Published routes
+
+- `/`
+- `/community`
+- `/ecosystem`
+
+## Planned routes
+
+- `/events`
+- `/duck`
+- `/stake`
+- `/airdrop`
+- `/agent-lab`
+
+## Notes
+
+- Route pages are shallow wrappers around feature sections.
+- Static exports should avoid server-only assumptions.
+"@
+            Write-RepoFile -RelativePath 'docs/content-checklist.md' -Content @"
+# Content Checklist
+
+- Confirm headline copy in English and Traditional Chinese before release.
+- Check footer and header links after any navigation change.
+- Keep social links, documentation links, and partner references in sync.
+- Review static export assets when adding a new section with images.
+"@
+            Write-RepoFile -RelativePath 'scripts/export-route-map.ps1' -Content @"
+param(
+    [string]$RepoPath = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+)
+
+$ErrorActionPreference = 'Stop'
+
+$appPath = Join-Path $RepoPath 'src\app'
+$pages = Get-ChildItem -LiteralPath $appPath -Recurse -Filter 'page.tsx' |
+    ForEach-Object {
+        $relative = [System.IO.Path]::GetRelativePath($appPath, $_.FullName) -replace '\\', '/'
+        if ($relative -eq 'page.tsx') {
+            '/'
+        }
+        else {
+            '/' + ($relative -replace '/page\.tsx$', '')
+        }
+    } |
+    Sort-Object
+
+$output = @("# Route Map", '') + ($pages | ForEach-Object { "- $_" })
+Set-Content -LiteralPath (Join-Path $RepoPath 'docs\routes-generated.md') -Value $output -Encoding utf8
+Write-Host 'Route map exported to docs/routes-generated.md'
+"@
+        }
+    }
+    [ordered]@{
+        Seq = 17
+        Phase = 'Events and token pages'
+        Date = '2024-09-11T11:33:00+08:00'
+        Author = 'Primary'
+        Message = 'feat: add events landing sections'
+        Seed = @(
+            'src/app/events/page.tsx',
+            'src/sections/events'
+        )
+    }
+    [ordered]@{
+        Seq = 18
+        Phase = 'Events and token pages'
+        Date = '2024-09-23T19:26:00+08:00'
+        Author = 'Secondary1'
+        Message = 'feat: add duck token narrative page'
+        Seed = @(
+            'src/app/duck/page.tsx',
+            'src/sections/duck'
+        )
+    }
+    [ordered]@{
+        Seq = 19
+        Phase = 'Events and token pages'
+        Date = '2024-10-08T16:48:00+08:00'
+        Author = 'Primary'
+        Message = 'feat: add claim section shell and reusable animations'
+        Seed = @(
+            'src/sections/claim',
+            'src/sections/common/FadeInCard.tsx',
+            'src/sections/common/TypingText.tsx',
+            'src/sections/common/ZoomInCard.tsx'
+        )
+    }
+    [ordered]@{
+        Seq = 20
+        Phase = 'Events and token pages'
+        Date = '2024-10-28T21:02:00+08:00'
+        Author = 'Primary'
+        Message = 'docs: add release checklist and asset inventory'
+        Generate = {
+            Write-RepoFile -RelativePath 'docs/release-checklist.md' -Content @"
+# Release Checklist
+
+- Run `pnpm lint`.
+- Run `pnpm lint:tsc`.
+- Verify static asset references for new images and JSON files.
+- Confirm environment files point at the intended API endpoints.
+- Check the main pages after `pnpm build`.
+"@
+            Write-RepoFile -RelativePath 'docs/asset-inventory.md' -Content @"
+# Asset Inventory
+
+## Key asset roots
+
+- `src/app/assets`
+- `src/sections/home`
+- `src/sections/community`
+- `src/sections/duck`
+- `src/sections/agent-lab`
+- `public/micar`
+
+Keep file names stable once a section has shipped so that static exports remain predictable.
+"@
+            Write-RepoFile -RelativePath 'scripts/check-static-assets.ps1' -Content @"
+param(
+    [string]$RepoPath = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
+)
+
+$ErrorActionPreference = 'Stop'
+
+$required = @(
+    'public/duck.json',
+    'public/tonconnect-manifest.json',
+    'public/micar/DuckChain_MiCAR_WP.html',
+    'src/app/favicon.svg'
+)
+
+$imageRoots = @(
+    'src/sections/home',
+    'src/sections/community',
+    'src/sections/duck'
+)
+
+foreach ($relative in $required) {
+    $target = Join-Path $RepoPath ($relative -replace '/', '\')
+    if (-not (Test-Path -LiteralPath $target)) {
+        throw "Missing static asset: $relative"
+    }
+}
+
+foreach ($relative in $imageRoots) {
+    $target = Join-Path $RepoPath ($relative -replace '/', '\')
+    if (-not (Test-Path -LiteralPath $target)) {
+        throw "Missing asset directory: $relative"
+    }
+}
+
+Write-Host 'Static asset baseline looks complete.'
+"@
+        }
+    }
+    [ordered]@{
+        Seq = 21
+        Phase = 'Wallet and network integration'
+        Date = '2024-11-12T10:19:00+08:00'
+        Author = 'Primary'
+        Message = 'feat: wire ton wallet provider components'
+        Seed = @(
+            'src/components/TonWallet',
+            'src/hooks/ton',
+            'src/hooks/useContract.ts',
+            'src/provider/EvmProvider.tsx'
+        )
+    }
+    [ordered]@{
+        Seq = 22
+        Phase = 'Wallet and network integration'
+        Date = '2024-11-26T18:58:00+08:00'
+        Author = 'Secondary2'
+        Message = 'feat: add evm wallet button and clipboard helpers'
+        Seed = @(
+            'src/components/evmBotton',
+            'src/components/Clipboard',
+            'src/hooks/Erc20.ts'
+        )
+    }
+    [ordered]@{
+        Seq = 23
+        Phase = 'Wallet and network integration'
+        Date = '2024-12-09T14:07:00+08:00'
+        Author = 'Primary'
+        Message = 'chore: add api request wrappers and constants'
+        Seed = @(
+            'src/apis',
+            'src/utils/request.ts'
+        )
+    }
+    [ordered]@{
+        Seq = 24
+        Phase = 'Wallet and network integration'
+        Date = '2024-12-19T20:37:00+08:00'
+        Author = 'Primary'
+        Message = 'docs: add wallet integration notes'
+        Generate = {
+            Append-RepoFile -RelativePath '.env.example' -Content @"
+NEXT_PUBLIC_EVM_RPC_URL=https://rpc.example.invalid
+NEXT_PUBLIC_TON_RPC_URL=https://ton.example.invalid
+NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=replace-me
+"@
+            Write-RepoFile -RelativePath 'docs/wallet-integration.md' -Content @"
+# Wallet Integration Notes
+
+## Providers
+
+- TON wallet flows live under `src/components/TonWallet` and `src/hooks/ton`.
+- EVM connectivity is wrapped inside `src/provider/EvmProvider.tsx`.
+- Generic request and chain constants are kept under `src/apis`.
+
+## Safety guidance
+
+- Keep provider setup changes small and test on both disconnected and connected states.
+- Prefer documentation and helper updates over large transaction-flow rewrites.
+"@
+            Write-RepoFile -RelativePath 'examples/tonconnect-manifest.sample.json' -Content @"
+{
+  "url": "https://duckchain.example",
+  "name": "DuckChain Frontend",
+  "iconUrl": "https://duckchain.example/icon.png",
+  "termsOfUseUrl": "https://duckchain.example/terms",
+  "privacyPolicyUrl": "https://duckchain.example/privacy"
+}
+"@
+        }
+    }
+    [ordered]@{
+        Seq = 25
+        Phase = 'Stake and airdrop surfaces'
+        Date = '2025-01-14T10:43:00+08:00'
+        Author = 'Primary'
+        Message = 'feat: add stake page shell and hooks'
+        Seed = @(
+            'src/app/stake/page.tsx',
+            'src/sections/stake',
+            'src/hooks/stake.ts'
+        )
+    }
+    [ordered]@{
+        Seq = 26
+        Phase = 'Stake and airdrop surfaces'
+        Date = '2025-01-28T19:09:00+08:00'
+        Author = 'Secondary1'
+        Message = 'feat: add airdrop page and supporting hooks'
+        Seed = @(
+            'src/app/airdrop/page.tsx',
+            'src/sections/airdrop'
+        )
+    }
+    [ordered]@{
+        Seq = 27
+        Phase = 'Stake and airdrop surfaces'
+        Date = '2025-02-11T13:56:00+08:00'
+        Author = 'Primary'
+        Message = 'feat: add wallet summary section and claim timing helpers'
+        Seed = @(
+            'src/hooks/cliffClaim.ts',
+            'src/sections/wallet',
+            'src/utils/formatTime.ts',
+            'src/utils/now.ts',
+            'src/utils/entry.ts'
+        )
+    }
+    [ordered]@{
+        Seq = 28
+        Phase = 'Stake and airdrop surfaces'
+        Date = '2025-02-24T18:21:00+08:00'
+        Author = 'Primary'
+        Message = 'docs: add staking and claim test notes'
+        Generate = {
+            Write-RepoFile -RelativePath 'tests/README.md' -Content @"
+# Test Notes
+
+This repository currently favors lightweight manual verification and fixture-driven checks.
+
+## Suggested smoke path
+
+- home
+- community
+- ecosystem
+- duck
+- events
+- stake
+- airdrop
+"@
+            Write-RepoFile -RelativePath 'tests/fixtures/stake-scenarios.json' -Content @"
+[
+  {
+    "name": "wallet-disconnected",
+    "expectedState": "connect-wallet"
+  },
+  {
+    "name": "wallet-connected-no-balance",
+    "expectedState": "empty-balance"
+  },
+  {
+    "name": "claim-window-open",
+    "expectedState": "claim-available"
+  }
+]
+"@
+            Write-RepoFile -RelativePath 'docs/stake-flow.md' -Content @"
+# Staking and Claim Flow Notes
+
