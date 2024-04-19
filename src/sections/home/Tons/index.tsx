@@ -1,0 +1,88 @@
+import { RATE_STEP, useScroll } from '@/hooks/home/useScroll'
+
+import { twMerge } from 'tailwind-merge'
+
+import SvgPlanet1 from './images/planet-1.svg'
+import SvgPlanet2 from './images/planet-2.svg'
+import SvgPlanet3 from './images/planet-3.svg'
+import SvgPlanet4 from './images/planet-4.svg'
+import SvgPlanet5 from './images/planet-5.svg'
+import SvgPlanetFlag from './images/planet-flag.svg'
+import SvgPlanetTrack1 from './images/planet-track-1.svg'
+import SvgPlanetTrack2 from './images/planet-track-2.svg'
+
+export default function Tons() {
+  const position = useScroll()
+
+  const rate1 = Math.min(1, (position.rate - RATE_STEP * 0.9) / RATE_STEP)
+  const rate2 = Math.min(1, (position.rate - RATE_STEP * 1.2) / RATE_STEP)
+  const rate3 = Math.min(1, (position.rate - RATE_STEP * 2.4) / RATE_STEP)
+
+  return (
+    <section
+      className={twMerge(
+        'fixed left-1/2 top-0 h-full w-full max-w-[1440px] -translate-x-1/2',
+        rate1 >= 0 && rate3 < 1 ? 'z-10' : 'z-0',
+      )}
+    >
+      <div
+        className={twMerge(
+          'absolute left-0 top-0 w-full px-4 text-center',
+          'opacity-0',
+        )}
+        style={
+          rate3 <= 0
+            ? {
+                opacity: rate1,
+                top: `${70 - rate1 * 60}%`,
+              }
+            : {
+                opacity: 1 - rate3 * 1.1,
+                top: `${70 - rate1 * 60}%`,
+              }
+        }
+      >
+        <h1 className="mx-auto max-w-[750px] text-[30px] leading-none [text-shadow:0_4px_#000] md:text-[60px]">
+          Simplifying On-Chain Access for Billions with AI
+        </h1>
+      </div>
+      <div className="absolute left-0 top-1/2 w-full -translate-y-1/2 pt-[60%]">
+        <div
+          className={twMerge(
+            'absolute left-[13%] top-[38%] w-[18.811%]',
+            'opacity-0',
+            'group',
+          )}
+          style={
+            rate3 <= 0
+              ? {
+                  opacity: rate2,
+                  left: `${13 - (1 - rate2) * 28}%`,
+                  top: `${38 + (1 - rate2) * 30}%`,
+                }
+              : {
+                  opacity: 1 - rate3,
+                  left: `${13 - rate3 * 28}%`,
+                  top: `${38 + rate3 * 30}%`,
+                }
+          }
+        >
+          <SvgPlanet1 className="w-full" />
+          <SvgPlanetFlag
+            className={twMerge(
+              'absolute left-[45%] top-[-22%] w-[38.235%] transition-all duration-300',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          />
+          <SvgPlanetTrack1
+            className={twMerge(
+              'absolute left-[-33%] top-[19%] w-[162.132%] transition-all duration-300',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          />
+          <div
+            className={twMerge(
+              'absolute left-[50%] top-[100%] -translate-x-1/2 transition-all duration-300',
+              'w-[180%] pt-3 text-center text-[20px] leading-none',
+              'opacity-0 group-hover:opacity-100',
+            )}
