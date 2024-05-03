@@ -120,3 +120,126 @@ function Nav({ menuVisible }: NavProps) {
     }
   }
 
+  const NAV_LIST: NavItem[] = [
+    {
+      icon: <SvgHome className="h-4" />,
+      name: 'Home',
+      active: ['/'],
+      onClick: wrapJump('/', '_self'),
+    },
+    {
+      icon: <SvgDuck className="h-4" />,
+      activeIcon: <SvgDuck_h className="h-4" />,
+      name: 'Duck',
+      active: ['/duck', '/stake', '/duck-hub'],
+      children: [
+        {
+          icon: <SvgDuckHub className="h-4" />,
+          name: '$Duck Hub',
+          href: '/duck',
+        },
+        {
+          icon: <SvgStake className="h-4" />,
+          name: 'Stake',
+          href: '/stake',
+        },
+        {
+          icon: <SvgBridge className="h-4" />,
+          name: 'Bridge',
+          onClick: wrapJump('https://bridge.duckchain.io'),
+        },
+      ],
+    },
+    {
+      icon: <SvgEcosystem className="h-4" />,
+      name: 'Ecosystem',
+      active: ['/ecosystem', '/incubator'],
+      children: [
+        {
+          icon: <SvgEcosystemDirectory className="h-4" />,
+          name: 'Ecosystem Directory',
+          href: '/ecosystem',
+        },
+        {
+          icon: <SvgIncubator className="h-4" />,
+          name: 'DuckChain Incubator',
+          onClick: () => toast('Coming Soon'),
+        },
+      ],
+    },
+    {
+      icon: <SvgCommunity className="h-4" />,
+      name: 'Community',
+      active: ['/community'],
+      children: [
+        {
+          icon: <SvgCommunityHub className="h-4" />,
+          name: 'Community Hub',
+          href: '/community#community',
+        },
+        {
+          icon: <SvgEvent className="h-4" />,
+          name: 'Events',
+          href: '/community#events',
+        },
+        {
+          icon: <SvgAmbassadorProgram className="h-4" />,
+          name: 'Ambassador Program',
+          href: '/community#ambassador',
+        },
+        {
+          icon: <SvgBlog className="h-4" />,
+          name: 'Blog',
+          onClick: wrapJump('https://duckchain.medium.com', '_blank'),
+        },
+      ],
+    },
+    {
+      icon: <SvgDeveloper className="h-4" />,
+      name: 'Creator Hub',
+      active: ['/agent-lab'],
+      children: [
+        {
+          icon: <SvgDevHub className="h-4" />,
+          name: 'Agent Lab',
+          href: '/agent-lab',
+        },
+        {
+          icon: <SvgDevDocs className="h-4" />,
+          name: 'Blueprints',
+          onClick: wrapJump(
+            'https://diary.duckchain.io/2.-users-and-developers/2.3-developer-hub',
+            '_blank',
+          ),
+        },
+        {
+          icon: <SvgExplorer className="h-4" />,
+          name: 'Explorer',
+          onClick: wrapJump(
+            'https://web3.okx.com/explorer/duckchain',
+            '_blank',
+          ),
+        },
+      ],
+    },
+    {
+      icon: <SvgResources className="h-4" />,
+      name: 'Resources',
+      children: [
+        {
+          icon: <SvgDocumentation className="h-4" />,
+          name: 'Documentation',
+          onClick: wrapJump('https://diary.duckchain.io/', '_blank'),
+        },
+        {
+          icon: <SvgMediaKit className="h-4" />,
+          name: 'Media Kit',
+          onClick: wrapJump(
+            'https://drive.google.com/drive/folders/10jMvgm-N_ImmNaSeCyULmtTYiGwYks8p',
+            '_blank',
+          ),
+        },
+      ],
+    },
+  ]
+

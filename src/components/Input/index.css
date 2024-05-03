@@ -1,0 +1,11 @@
+.m-input {
+  @apply flex items-center;
+  @apply box-border h-10 rounded-lg border border-[rgba(0,0,0,0.4)] px-2;
+  @apply text-base;
+  @apply transition-all hover:border-primary;
+}
+.m-input-inner {
+  @apply border-0 bg-transparent shadow-none outline-none;
+  @apply box-border h-full w-24 flex-1 px-1;
+  @apply text-inherit;
+}
