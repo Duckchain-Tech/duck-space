@@ -84,3 +84,125 @@ export default function useContract() {
     const list: any = await stakeContractRead.getStakeData(address)
     console.log(res)
 
+    if (Number(res) === 10000000000000000) {
+      setBalanceof(0)
+    } else {
+      setBalanceof(Number(ethers.formatUnits(res, 'gwei')))
+    }
+    const result = []
+    let total = 0
+    for (let i = 0; i < list.length; ) {
+      const startTime = Number(list[i++]) * 1000
+      const stakeAmount = Number(ethers.formatUnits(list[i++], 'gwei'))
+      const stakeType = list[i++].toString()
+      const isExit = Number(list[i++]) === 1
+      const endTime = Number(list[i++]) * 1000
+      const apr = Number(list[i++]) / 100
+      const reward = Number(ethers.formatUnits(list[i++], 'gwei'))
+      if (!isExit) {
+        total = total + stakeAmount
+      }
+      result.push({
+        ith: result.length,
+        startTime,
+        stakeAmount,
+        stakeType,
+        isExit,
+        endTime,
+        apr,
+        reward,
+      })
+    }
+    setStakeTotal(total)
+    setStakeList(
+      result
+        .filter((item) => !item.isExit)
+        .sort((a, b) => a.endTime - b.endTime),
+    )
+  }
+
+  const claim = async (ith: number) => {
+    if (!address) return
+    try {
+      const tx = await stakeContract.exit(ith)
+      const receipt = await tx.wait()
+      console.log('Transaction Receipt:', receipt)
+      await getBalance(address)
+    } catch (error) {
+      console.error('Error during claim transaction:', error)
+    }
+  }
+
+  const stake = async (stakeType: number, amount: number) => {
+    if (!address) return
+    try {
+      const amountHax = ethers.parseUnits(amount.toString(), 'gwei')
+      const tx = await stakeContract.stake(stakeType, amountHax)
+      const receipt = await tx.wait()
+      console.log('Transaction Receipt:', receipt)
+      setShowDialog(false)
+      await getBalance(address)
+      await getAllowance()
+    } catch (error) {
+      console.error('Error during claim transaction:', error)
+    }
+  }
+
+  const approve = async (amount: number) => {
+    const amountHax = ethers.parseUnits(amount.toString(), 'gwei')
+    try {
+      const tx = await erc20Contract.approve(stakeAddress, amountHax)
+
+      const receipt = await tx.wait()
+      console.log('Transaction Receipt:', receipt)
+      await getAllowance()
+    } catch (error) {
+      console.error('Error fetching value:', error)
+    }
+  }
+
+  return {
+    getAllowance,
+    getBalance,
+    claim,
+    stake,
+    approve,
+  }
+}
+
+interface ClaimType {
+  isStart: boolean
+  totalReward: number
+  claimableReward: number
+  claimedReward: number
+}
+
+export function useCliffClaimContract() {
+  const [reward, setReward] = useState<ClaimType>()
+  const { walletProvider } = useAppKitProvider('eip155')
+  const { switchNetwork } = useAppKitNetwork()
+
+  if (!window?.ethereum) {
+    console.log('MetaMask not installed; using read-only defaults')
+    const rpcUrl = 'https://rpc.duckchain.io' //
+    provider = new ethers.JsonRpcProvider(rpcUrl)
+    provider.getSigner().then((s: any) => (signer = s))
+  } else {
+    //@ts-ignore
+    provider = new ethers.BrowserProvider(window?.ethereum)
+    provider.getSigner().then((s: any) => (signer = s))
+  }
+
+  if (walletProvider) {
+    //@ts-ignore
+    provider = new ethers.BrowserProvider(walletProvider)
+    provider
+      .getSigner()
+      .then((s: any) => {
+        signer = s
+      })
+      .catch((err: any) => {
+        console.error('Error getting signer:', err)
+      })
+  }
+

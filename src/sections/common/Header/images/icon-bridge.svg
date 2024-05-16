@@ -1,0 +1,20 @@
+<svg viewBox="0 0 20 20" fill="none"
+  xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#clip0_10556_31438)">
+    <path d="M17.0564 12.8096C12.5957 12.8099 3.60994 12.8103 3.35156 12.8096V6.99219L7.35947 9.3871H11.5616L17.0564 6.99219V12.8096Z" fill="currentColor" fill-opacity="0.4" />
+    <path d="M2.93469 5.15625C2.93469 5.15625 5.58118 9.56706 9.99198 9.56706C14.4028 9.56706 17.0493 5.15625 17.0493 5.15625" stroke="currentColor" stroke-width="2.1375" />
+    <path d="M2.93469 3.82812V16.1784" stroke="currentColor" stroke-width="2.1375" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M17.0497 3.82812V16.1784" stroke="currentColor" stroke-width="2.1375" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M1.1709 12.8659C1.1709 12.8659 6.54666 12.6024 9.99251 12.6454C13.4416 12.6884 18.8141 13.0864 18.8141 13.0864" stroke="currentColor" stroke-width="2.1375" stroke-linecap="round" />
+    <path d="M6.46375 8.67188V12.6416" stroke="currentColor" stroke-width="2.1375" stroke-linecap="round" />
+    <path d="M9.99219 9.54688V12.6344" stroke="currentColor" stroke-width="2.1375" stroke-linecap="round" />
+    <path d="M13.5206 8.67188V12.6416" stroke="currentColor" stroke-width="2.1375" stroke-linecap="round" />
+    <path d="M2.9351 5.15625L1.17078 7.36165" stroke="currentColor" stroke-width="2.1375" stroke-linecap="round" />
+    <path d="M18.814 7.36165L17.0497 5.15625" stroke="currentColor" stroke-width="2.1375" stroke-linecap="round" />
+  </g>
+  <defs>
+    <clipPath id="clip0_10556_31438">
+      <rect width="20" height="20" fill="currentColor" transform="translate(-0.0078125)" />
+    </clipPath>
+  </defs>
+</svg>

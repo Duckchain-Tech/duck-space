@@ -1,0 +1,22 @@
+.m-checkbox {
+  @apply inline-flex items-center leading-tight;
+  @apply cursor-pointer;
+}
+.m-checkbox-inner {
+  @apply relative block h-4 w-4 rounded border border-primary;
+}
+.m-checkbox-input {
+  @apply absolute left-0 top-0 z-10 h-full w-full opacity-0;
+  @apply cursor-pointer;
+
+  &:checked + .m-checkbox-appearance {
+    @apply flex items-center justify-center bg-primary;
+    @apply after:h-2/5 after:w-2/3 after:-translate-y-1/4 after:-rotate-45 after:border-b-2 after:border-l-2 after:border-white;
+  }
+}
+.m-checkbox-appearance {
+  @apply absolute left-0 top-0 h-full w-full;
+}
+.m-checkbox-label {
+  @apply ml-2 flex-1;
+}
