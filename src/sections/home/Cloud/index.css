@@ -1,0 +1,12 @@
+.animate-cloud-1 {
+  animation: animate-cloud 8.5s ease-in-out infinite;
+}
+.animate-cloud-2 {
+  animation: animate-cloud 8.8s ease-in-out infinite;
+}
+
+@keyframes animate-cloud {
+  50% {
+    transform: translateX(-1.2%) translateY(0.5%) translateZ(0);
+  }
+}
