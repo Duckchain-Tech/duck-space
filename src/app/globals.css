@@ -85,3 +85,49 @@ html {
   font-weight: 100;
   src: url('./assets/Exo2-Thin.otf') format('opentype');
 }
+
+@font-face {
+  font-family: EXO2Itaic;
+  font-weight: 800;
+  src: url('./assets/Exo2-ExtraBoldItalic.otf');
+}
+
+@font-face {
+  font-family: 'BakbakOne';
+  font-weight: 400;
+  src: url('./assets/BakbakOne-Regular.ttf') format('truetype');
+}
+
+@layer components {}
+
+@layer utilities {
+  .scrollbar-transparent::-webkit-scrollbar {
+    background-color: transparent;
+    width: 8px;
+  }
+
+  .scrollbar-transparent::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+  }
+}
+
+.claimItem {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
+  border: 1px solid #ffffff14;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input {
+  user-select: auto;
+  -webkit-user-select: auto;
+  /* 兼容 Safari */
+  pointer-events: auto;
+}
