@@ -1,0 +1,15 @@
+.animate-fly-1 {
+  animation: fly 4.5s ease-in-out infinite;
+}
+.animate-fly-2 {
+  animation: fly 4s ease-in-out infinite;
+}
+.animate-fly-3 {
+  animation: fly 3.5s ease-in-out infinite;
+}
+
+@keyframes fly {
+  50% {
+    transform: translate(0, 10%) translateZ(0);
+  }
+}
