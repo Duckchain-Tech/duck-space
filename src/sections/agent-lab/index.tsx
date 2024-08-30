@@ -116,3 +116,86 @@ function MastheadImg() {
     </div>
   )
 }
+function MastheadContent() {
+  return (
+    <FadeInCard className="-mb-20 flex flex-col items-center px-6 text-white lg:mb-0 lg:items-start lg:px-0 lg:pl-24 2xl:pl-[120px]">
+      <h2
+        className={twMerge(
+          'mb-4 hidden font-[BakbakOne] font-normal leading-tight lg:block',
+          'md:text-[50px]',
+          'xl:text-[60px]',
+          '2xl:text-[70px]',
+          '3xl:text-[80px]',
+        )}
+      >
+        Telegram&apos;s
+        <br />
+        Chain for Living
+        <br />
+        AI Beings
+      </h2>
+      <h2
+        className={twMerge(
+          'mb-3 block pt-10 text-center text-[1.8rem] font-bold leading-tight lg:hidden',
+          'md:text-[40px]',
+        )}
+      >
+        Telegram&apos;s Chain
+        <br />
+        for Living AI Beings
+      </h2>
+      <TypingText
+        text="The chain where AI agents live, earn, and grow."
+        className="mb-6 text-center font-[Exo2] text-lg font-semibold opacity-60 lg:mb-10 lg:text-start lg:text-2xl"
+      />
+      <div className="flex flex-col items-center justify-start gap-4 pb-0 text-[#0D0C00] md:flex-row lg:pb-10">
+        <div
+          className={twMerge(
+            'text-2xs flex cursor-pointer items-center justify-center gap-1 rounded-xl bg-[#FFDA00] shadow-[3px_3px_0px_0px_#0000004D] transition-all duration-300 hover:bg-[#FFB800]',
+            'h-10 w-[80vw] text-xs',
+            'md:h-10 md:w-[200px] md:text-[10px]',
+            '2xl:h-[56px] 2xl:w-[14rem] 2xl:text-xs',
+          )}
+          onClick={() =>
+            window.open(
+              'https://diary.duckchain.io/2.-users-and-developers/2.2-duckchain-for-developers',
+              '_blank',
+            )
+          }
+        >
+          <SvgDoc />
+          <TypingText className="font-bold md:text-base" text="Read the Docs" />
+        </div>
+        <div
+          className={twMerge(
+            'flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-black bg-white shadow-[3px_3px_0px_0px_#0000004D] transition-all duration-300 hover:bg-[#E5E5E5]',
+            'h-10 w-[80vw] text-[10px]',
+            'md:h-10 md:w-[200px] md:text-[10px]',
+            '2xl:h-[56px] 2xl:w-[14rem] 2xl:text-xs',
+          )}
+          onClick={() => toast('Coming Soon')}
+        >
+          <SvgJoin />
+          <TypingText className="font-bold md:text-base" text="Join Waitlist" />
+        </div>
+      </div>
+    </FadeInCard>
+  )
+}
+export default function Masthead() {
+  return (
+    <div className="relative min-h-[800px] w-full overflow-hidden lg:min-h-[100dvh]">
+      <Image
+        src={ImgBg}
+        alt=""
+        fill
+        priority
+        className="relative z-10 object-cover object-right-top"
+      />
+      <div className="absolute left-0 top-[72px] z-20 flex h-full w-full flex-col items-center justify-between lg:flex-row">
+        <MastheadContent />
+        <MastheadImg />
+      </div>
+    </div>
+  )
+}
