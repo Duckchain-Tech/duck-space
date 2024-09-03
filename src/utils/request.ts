@@ -72,3 +72,74 @@ export const encodeParams = (arg: Record<string, any> = {}, trim?: boolean) => {
     params.push(`${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
   })
 
+  return params.join('&')
+}
+
+export const formDataParams = (
+  arg: Record<string, any> = {},
+  trim?: boolean,
+) => {
+  const formData = new FormData()
+
+  trimParams(arg, ([key, value]: [string, any]) => {
+    if (value instanceof File) {
+      if (Array.isArray(value)) {
+        value.forEach((v) => formData.append(key, v))
+      } else {
+        formData.append(key, value)
+      }
+    } else if (value instanceof Object) {
+      formData.append(key, JSON.stringify(value))
+    } else {
+      formData.append(key, value)
+    }
+  })
+
+  return formData
+}
+
+const optionInit = (
+  url: string,
+  params: OptionsType,
+): [
+  string,
+  RequestInit,
+  {
+    handleErrorMessage: HandleErrorMessage
+    handleCatchMessage: HandleCatchMessage
+  },
+] => {
+  const defaultConfig = {
+    method: 'GET',
+    mode: 'cors',
+    headers: {},
+    credentials: 'include',
+    redirect: 'follow',
+    handleErrorMessage(response: any) {
+      // console.log(response);
+      // showError(response.info)
+      // antdMessage.error(response?.message);
+    },
+    handleCatchMessage(error: Error) {
+      // console.log(error);
+    },
+  }
+
+  const {
+    auth,
+    trim = true,
+    body,
+    rawJson,
+    formData,
+    formUrlencoded,
+    handleErrorMessage,
+    handleCatchMessage,
+    ...other
+  } = Object.assign({}, defaultConfig, params)
+
+  const options: RequestInit = { ...other }
+
+  if (body) url += '?' + encodeParams(body, trim)
+
+  options.headers = new Headers(params.headers)
+
