@@ -119,3 +119,130 @@ function StakeInput() {
             )}
           </div>
 
+          <div className="flex items-center justify-end gap-2">
+            <p className="text-xs">
+              Balance:{' '}
+              <span className="text-xs font-bold md:text-sm">
+                {formatNumber(
+                  chain === 'ton' ? duckBalanceof : balanceof,
+                  true,
+                )}
+              </span>
+            </p>
+            <div
+              className="cursor-pointer rounded bg-yellow/20 px-1 py-0.5 text-xs font-bold text-yellow md:px-2 md:py-1"
+              onClick={() => getMax()}
+            >
+              Max
+            </div>
+          </div>
+        </div>
+      </div>
+      {isInsufficient && (
+        <div className="mt-2 flex items-center justify-start gap-1">
+          <SVGError className="w-6" />
+          <span className="text-sm font-bold">Insufficient Balance</span>
+        </div>
+      )}
+    </div>
+  )
+}
+function StakeApr() {
+  const { apr, setApr } = useStake()
+  return (
+    <div className="mb-6 grid grid-cols-3 gap-2 md:grid-cols-5">
+      {AprList.map((item, index) => {
+        return (
+          <div className="relative" key={index} onClick={() => setApr(index)}>
+            <div className="absolute left-0 top-0 rounded-br-lg rounded-tl-lg bg-gradient-to-r from-[#FF5403] to-[#FFBB00] p-1 text-[0.625rem]">
+              APR: <span className="text-xs font-bold">{item.apr}</span>
+            </div>
+            <div
+              className={twMerge(
+                'box-border flex h-[4.25rem] cursor-pointer items-center justify-center rounded-lg bg-[#3C3B32]',
+                apr === index && 'border-[2px] border-[#FFDA00]',
+              )}
+            >
+              <div className="flex items-center justify-center gap-1 pt-[1.125rem]">
+                {item.label}
+                {item.label !== 'Flexible' && (
+                  <span className="text-white/40">Days</span>
+                )}
+              </div>
+            </div>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+function StakeButton() {
+  const {
+    chain,
+    stakeNum,
+    receiveAddress,
+    inputError,
+    duckBalanceof,
+    balanceof,
+    setShowDialog,
+    showDialog,
+  } = useStake()
+
+  const { address } = useAppKitAccount()
+  const { open } = useAppKit()
+
+  const tonAddress = useTonAddress()
+  const [tonConnectUI] = useTonConnectUI()
+
+  const isTon = chain === 'ton'
+
+  return (
+    <div>
+      {chain === 'duck' && !address ? (
+        <Button
+          className="h-10 w-full rounded-xl bg-yellow text-[14px] font-semibold text-black"
+          onClick={() => open()}
+        >
+          <Icon
+            icon={ImgDuckChain}
+            label="Connect DuckChain Wallet"
+            iconClass="w-6"
+            className="gap-2.5 font-bold"
+          />
+        </Button>
+      ) : chain === 'ton' && !tonAddress ? (
+        <Button
+          className="h-10 w-full rounded-xl bg-yellow text-[14px] font-semibold text-black"
+          onClick={() => tonConnectUI.openModal()}
+        >
+          <Icon
+            icon={ImgTon}
+            label="Connect TON Wallet"
+            iconClass="w-6"
+            className="gap-2.5 font-bold"
+          />
+        </Button>
+      ) : (
+        <Button
+          className="h-10 w-full rounded-xl bg-yellow text-[14px] font-semibold text-black"
+          disabled={
+            !stakeNum ||
+            (!isTon && balanceof < Number(stakeNum)) ||
+            (isTon && duckBalanceof < Number(stakeNum)) ||
+            (isTon && (!receiveAddress || inputError != ''))
+          }
+          onClick={() => setShowDialog(true)}
+        >
+          Stake
+        </Button>
+      )}
+      <StakeDialog open={showDialog} onClose={() => setShowDialog(false)} />
+    </div>
+  )
+}
+function StakeReceive() {
+  const { address } = useAppKitAccount()
+
+  const { receiveAddress, setReceiveAddress, setInputError, inputError } =
+    useStake()
+
