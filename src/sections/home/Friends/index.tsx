@@ -34,3 +34,33 @@ const SOCIALS = [
     href: 'https://diary.duckchain.io/',
   },
 ]
+
+export default function Friends() {
+  const position = useScroll()
+
+  const rate6 = Math.min(1, (position.rate - RATE_STEP * 5.3) / RATE_STEP)
+
+  return (
+    <section className="relative mt-[-43%]">
+      <div className="mb-[-18%] w-full">
+        <h1
+          className={twMerge(
+            'text-center text-[30px] leading-none [text-shadow:0_4px_#000] md:text-[60px]',
+            'opacity-0',
+          )}
+          style={{
+            opacity: rate6 * 1.5,
+          }}
+        >
+          Backer And Friends
+        </h1>
+        <SvgFriends className="mx-auto mt-[2%] w-[83.333%]" />
+      </div>
+      <Image className="w-full" src={ImgBg} alt="" />
+      <footer className="w-full bg-[#FFF5F0]">
+        <div className="mx-auto flex w-full max-w-[1200px] justify-end gap-0 py-[1%] md:gap-4">
+          {SOCIALS.map((social, index) => (
+            <a
+              href={social.href}
+              key={index}
+              className={twMerge(
