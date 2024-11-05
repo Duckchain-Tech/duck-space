@@ -19,3 +19,24 @@ export default function Spacecraft() {
       )}
     >
       <Image
+        className={twMerge(
+          'absolute left-[36.458%] top-0 h-auto w-[27.083%]',
+          'opacity-0',
+        )}
+        style={
+          rate4 <= 0
+            ? {
+                opacity: rate3,
+                transform: `translate(0, ${120 - rate3 * 120}%) translateZ(0)`,
+              }
+            : {
+                opacity: 1 - rate4,
+                transform: `translate(0, ${120 - (rate3 + rate4 * 3) * 120}%) translateZ(0)`,
+              }
+        }
+        src={ImgSpacecraft}
+        alt=""
+      />
+    </section>
+  )
+}

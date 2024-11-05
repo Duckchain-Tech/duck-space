@@ -86,3 +86,92 @@ export default function Tons() {
               'w-[180%] pt-3 text-center text-[20px] leading-none',
               'opacity-0 group-hover:opacity-100',
             )}
+          >
+            Over 1 billion users, with massive flows of information, emotions,
+            and capital.
+          </div>
+        </div>
+        <div
+          className={twMerge(
+            'absolute left-[41.148%] top-[29%] w-[15.975%]',
+            'opacity-0',
+            'group',
+          )}
+          style={
+            rate3 <= 0
+              ? {
+                  opacity: rate2,
+                  left: `${41.148 - (1 - rate2) * 41.148}%`,
+                  top: `${29 - (1 - rate2) * 20}%`,
+                }
+              : {
+                  opacity: 1 - rate3,
+                  left: `${41.148 - rate3 * 41.148}%`,
+                  top: `${29 - rate3 * 20}%`,
+                }
+          }
+        >
+          <SvgPlanet2 className="w-full" />
+          <SvgPlanetFlag
+            className={twMerge(
+              'absolute left-[45%] top-[-22%] w-[38.235%] transition-all duration-300',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          />
+          <SvgPlanetTrack1
+            className={twMerge(
+              'absolute left-[-33%] top-[19%] w-[162.132%] transition-all duration-300',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          />
+          <div
+            className={twMerge(
+              'absolute left-[50%] top-[100%] -translate-x-1/2 transition-all duration-300',
+              'w-[150%] pt-3 text-center text-[20px] leading-none',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          >
+            Efficiency, intelligence, and human-like interaction
+          </div>
+        </div>
+        <div
+          className={twMerge(
+            'absolute left-[66%] top-[44%] w-[15.214%]',
+            'opacity-0',
+            'group',
+          )}
+          style={
+            rate3 <= 0
+              ? {
+                  opacity: rate2,
+                  left: `${66 + (1 - rate2) * 40}%`,
+                  top: `${44 - (1 - rate2) * 40}%`,
+                }
+              : {
+                  opacity: 1 - rate3,
+                  left: `${66 + rate3 * 40}%`,
+                  top: `${44 - rate3 * 40}%`,
+                }
+          }
+        >
+          <SvgPlanet3 className="w-full" />
+          <SvgPlanetFlag
+            className={twMerge(
+              'absolute left-[45%] top-[-22%] w-[38.235%] transition-all duration-300',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          />
+          <SvgPlanetTrack2
+            className={twMerge(
+              'absolute left-[-32%] top-[28%] w-[163.348%] transition-all duration-300',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          />
+          <div
+            className={twMerge(
+              'absolute left-[50%] top-[100%] -translate-x-1/2 transition-all duration-300',
+              'w-[200%] pt-3 text-center text-[20px] leading-none',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          >
+            Decentralization and the tokenization of assets, knowledge, and
