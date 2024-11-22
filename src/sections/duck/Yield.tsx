@@ -179,3 +179,130 @@ export default function Yield() {
               />
             </div>
 
+            <div
+              className={twMerge(
+                'flex w-full items-center justify-between rounded-xl border border-white/30 bg-[#1A2338] px-3 py-3 transition-opacity duration-300 md:px-6 md:py-4',
+                hovered === 0 || hovered === 1 || hovered > 4
+                  ? 'opacity-100'
+                  : 'opacity-30',
+              )}
+            >
+              <YieldItem
+                value={3}
+                label="Marketing"
+                className={twMerge(
+                  hovered === 0 || hovered === 1 || hovered == 5
+                    ? 'opacity-100'
+                    : 'opacity-30',
+                )}
+                valueClassName="md:text-2xl text-sm"
+                textClassName="md:text-base text-[10px]"
+                color="bg-[#9B1400] md:h-5 md:w-5 h-3 w-3"
+              />
+              <YieldItem
+                value={20}
+                label="Ecosystem"
+                className={twMerge(
+                  hovered === 0 || hovered === 1 || hovered == 6
+                    ? 'opacity-100'
+                    : 'opacity-30',
+                )}
+                valueClassName="md:text-2xl text-sm"
+                textClassName="md:text-base text-[10px]"
+                color="bg-[#B93200] md:h-5 md:w-5 h-3 w-3"
+              />
+              <YieldItem
+                value={50}
+                label="Airdrop"
+                className={twMerge(
+                  hovered === 0 || hovered === 1 || hovered == 7
+                    ? 'opacity-100'
+                    : 'opacity-30',
+                )}
+                valueClassName="md:text-2xl text-sm"
+                textClassName="md:text-base text-[10px]"
+                color="bg-[#D75000] md:h-5 md:w-5 h-3 w-3"
+              />
+              <YieldItem
+                value={4}
+                label="Liquidity"
+                className={twMerge(
+                  hovered === 0 || hovered === 1 || hovered == 8
+                    ? 'opacity-100'
+                    : 'opacity-30',
+                )}
+                valueClassName="md:text-2xl text-sm"
+                textClassName="md:text-base text-[10px]"
+                color="bg-[#EB6400] md:h-5 md:w-5 h-3 w-3"
+              />
+            </div>
+          </div>
+        </div>
+        <div className="my-6 h-px w-full bg-[#FFFFFF4D]"></div>
+        <div className="mb-4 flex items-baseline justify-start gap-1">
+          <TypingText
+            className="font-bold md:text-2xl"
+            text="Network: Multi-chain"
+          />
+          <TypingText
+            className="text-xs text-white/80 md:text-base"
+            text="(TON, DuckChain)"
+          />
+        </div>
+        <div className="grid grid-cols-1 items-center gap-4 xl:grid-cols-2">
+          <div>
+            <div className="mb-2 flex items-center justify-start gap-1 font-bold">
+              <TypingText text="CA" className="text-sm md:text-base" />
+              <SvgTon />
+              <TypingText text="TON" className="text-sm md:text-base" />
+            </div>
+            <div className="flex items-center justify-between rounded-xl bg-[#1A2338] px-6 py-2">
+              <TypingText
+                text="EQDWXjnVWheFemaAaFn-Cp4nDehvGllrXOZ8wqHm8sDEwn_c"
+                className="flex-grow truncate text-xs text-white/60 md:text-base"
+              />
+              <Clipboard
+                text="EQDWXjnVWheFemaAaFn-Cp4nDehvGllrXOZ8wqHm8sDEwn_c"
+                className="cursor-pointer"
+              >
+                <SvgCopy />
+              </Clipboard>
+            </div>
+          </div>
+          <div>
+            <div className="mb-2 flex items-center justify-start gap-1 font-bold">
+              <TypingText text="CA" className="text-sm md:text-base" />
+              <SvgDuck className="text-sm md:text-base" />
+              <TypingText text="DuckChain" className="text-sm md:text-base" />
+            </div>
+            <div className="flex items-center justify-between rounded-xl bg-[#1A2338] px-6 py-2">
+              <TypingText
+                text="0xda65892ea771d3268610337e9964d916028b7dad"
+                className="flex-grow overflow-hidden truncate text-xs text-white/60 md:text-base"
+              />
+
+              <Clipboard
+                text="0xda65892ea771d3268610337e9964d916028b7dad"
+                className="cursor-pointer"
+              >
+                <SvgCopy />
+              </Clipboard>
+            </div>
+          </div>
+        </div>
+      </ZoomInCard>
+      <ZoomInCard
+        className="mb-10 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white bg-none px-4 py-2 text-sm transition-all duration-300 hover:bg-[#FFFFFF1F] md:mb-[140px] md:px-6 md:py-[14px] md:text-base"
+        onClick={() =>
+          window.open(
+            'https://diary.duckchain.io/6.-usdduck-governance-and-ecosystem-token/6.1-overview',
+            '_blank',
+          )
+        }
+      >
+        <p className="leading-none">Learn more about Tokenomics</p>
+        <SvgPoint />
+      </ZoomInCard>
+    </div>
+  )
+}

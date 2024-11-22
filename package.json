@@ -1,0 +1,36 @@
+{
+  "name": "duck-fe",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 9013",
+    "build:gamma": "cp .env.gamma .env.production && next build",
+    "build": "next build",
+    "start": "next start",
+    "start:static": "serve out",
+    "lint": "next lint",
+    "lint:tsc": "tsc",
+    "lint:prettier": "prettier -l \"src/**/*.{ts,tsx,json}\"",
+    "fix:prettier": "prettier --write \"src/**/*.{ts,tsx,json}\""
+  },
+  "engines": {
+    "node": ">= 16"
+  },
+  "dependencies": {
+    "@orbs-network/ton-access": "^2.3.3",
+    "@reown/appkit": "^1.6.4",
+    "@reown/appkit-adapter-ethers": "^1.6.4",
+    "@tanstack/react-query": "^5.51.15",
+    "@ton/core": "^0.60.1",
+    "@ton/ton": "^15.2.1",
+    "@tonconnect/ui-react": "^2.0.6",
+    "@web3-react/core": "^8.2.3",
+    "@web3-react/metamask": "^8.2.4",
+    "@web3-react/walletconnect-v2": "^8.5.1",
+    "animate.css": "^4.1.1",
+    "clipboard": "^2.0.11",
+    "copy-to-clipboard": "^3.3.3",
+    "cva": "1.0.0-beta.3",
+    "dayjs": "^1.11.12",
+    "ethers": "^6.13.5",
+    "eventemitter3": "^5.0.1",
