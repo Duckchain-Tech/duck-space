@@ -22,3 +22,35 @@ export function unisatReq<T extends ResponseData>(
   return fetch(input, init).then((response) => response.json())
 }
 
+interface Inscription {
+  confirmations: number
+  data: {
+    amt: string
+    decimal: string
+    lim: string
+    max: string
+    minted: string
+    op: string
+    tick: string
+    to: string
+  }
+  inscriptionId: string
+  inscriptionNumber: number
+}
+
+interface TickerInfo {
+  ticker: string
+  overallBalance: string
+  availableBalance: string
+  availableBalanceSafe: string
+  availableBalanceUnSafe: string
+  transferableBalance: string
+  historyCount: number
+  historyInscriptions: Inscription[]
+  transferableCount: number
+  transferableInscriptions: Inscription[]
+}
+
+export interface TickerInfoResponse extends ResponseData {
+  data: TickerInfo
+}
