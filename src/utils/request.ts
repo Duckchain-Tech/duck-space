@@ -143,3 +143,75 @@ const optionInit = (
 
   options.headers = new Headers(params.headers)
 
+  // if (other.method === 'POST') {
+  //   if (rawJson) {
+  //     options.headers.append('Content-Type', 'application/json; charset=utf-8')
+
+  //     options.body = JSON.stringify(trim ? trimParams(rawJson) : rawJson)
+  //   } else if (formUrlencoded) {
+  //     options.headers.append(
+  //       'Content-Type',
+  //       'application/x-www-form-urlencoded; charset=utf-8',
+  //     )
+
+  //     options.body = encodeParams(formUrlencoded, trim)
+  //   } else if (formData) {
+  //     options.headers.append(
+  //       'Content-Type',
+  //       'multipart/form-data; charset=utf-8',
+  //     )
+
+  //     options.body = formDataParams(formData, trim)
+  //   }
+  // }
+
+  // if (
+  //   // process.env.NEXT_PUBLIC_ENV === "TEST" ||
+  //   process.env.NEXT_PUBLIC_ENV === "DEV"
+  // ) {
+  //   options.headers.append(
+  //     "authorization",
+  //     "tma " + process.env.NEXT_PUBLIC_TG_INITDATA
+  //   );
+  // } else {
+  //   options.headers.append(
+  //     "authorization",
+  //     "tma " + authorization.getAuthorization()
+  //   );
+  // }
+
+  return [
+    url.match(/https?:\/\//)
+      ? url
+      : process.env.NEXT_PUBLIC_DAPP_HTTPS_URL + url,
+    options || {},
+    { handleErrorMessage, handleCatchMessage },
+  ]
+}
+
+export default async function request<T>(url: string, options?: OptionsType) {
+  const [urls, init, callback] = optionInit(url, options ?? {})
+
+  try {
+    const response = await fetch(urls, init)
+
+    const res: ResponseType<T> = await response.json()
+
+    if (!response.ok) {
+      throw new Error(res.message)
+    }
+
+    if (res.code === 200 || res.code === '0000') {
+      return res.data
+    } else if (res.code === 404) {
+      return false
+    } else {
+      toast(res.message)
+      callback.handleErrorMessage(res)
+      return false
+    }
+  } catch (error: any) {
+    callback.handleCatchMessage(error)
+    return false
+  }
+}
