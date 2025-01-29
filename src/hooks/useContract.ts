@@ -206,3 +206,100 @@ export function useCliffClaimContract() {
       })
   }
 
+  const { address } = useAppKitAccount()
+
+  const getParameters = async (address: string) => {
+    if (!address) return
+
+    switchNetwork({
+      id: 5545,
+      caipNetworkId: 'eip155:5545',
+      chainNamespace: 'eip155',
+      name: 'Duck chain',
+      nativeCurrency: {
+        decimals: 18,
+        name: 'TON',
+        symbol: 'TON',
+      },
+      rpcUrls: {
+        default: {
+          http: ['https://rpc.duckchain.io'],
+          webSocket: ['https://duckchain.io/'],
+        },
+      },
+      blockExplorers: {
+        default: { name: 'Explorer', url: 'https://scan.duckchain.io/' },
+      },
+      contracts: {},
+    })
+
+    const cliffClaim1Contract = new ethers.Contract(cliffClaim1, abi, provider)
+
+    const list1: any[] = await cliffClaim1Contract.getParametersPrivate(address)
+
+    if (list1) {
+      setReward({
+        isStart: !!list1[0],
+        // totalReward: Number(ethers.formatUnits(list1[3], 'ether') ?? 0),
+        // claimableReward: Number(ethers.formatUnits(list1[5], 'ether') ?? 0),
+        // claimedReward: Number(ethers.formatUnits(list1[4], 'ether') ?? 0),
+        totalReward: Number(ethers.formatUnits(list1[3], 'gwei') ?? 0),
+        claimableReward: Number(ethers.formatUnits(list1[5], 'gwei') ?? 0),
+        claimedReward: Number(ethers.formatUnits(list1[4], 'gwei') ?? 0),
+      })
+    } else {
+      setReward({
+        isStart: true,
+        totalReward: 0,
+        claimableReward: 0,
+        claimedReward: 0,
+      })
+    }
+  }
+
+  const claim = async () => {
+    if (!address) return
+    switchNetwork({
+      id: 5545,
+      caipNetworkId: 'eip155:5545',
+      chainNamespace: 'eip155',
+      name: 'Duck chain',
+      nativeCurrency: {
+        decimals: 18,
+        name: 'TON',
+        symbol: 'TON',
+      },
+      rpcUrls: {
+        default: {
+          http: ['https://rpc.duckchain.io'],
+          webSocket: ['https://duckchain.io/'],
+        },
+      },
+      blockExplorers: {
+        default: { name: 'Explorer', url: 'https://scan.duckchain.io/' },
+      },
+      contracts: {},
+    })
+    const cliffClaimContract = new ethers.Contract(cliffClaim1, abi, signer)
+    try {
+      const tx = await cliffClaimContract.claim()
+      const receipt = await tx.wait()
+      console.log('Transaction Receipt:', receipt)
+      if (receipt.status === 1) {
+        showSucc(`Successfully claimed ${reward?.claimableReward} $DUCK.`)
+      } else {
+        showError('Sorry, claim failed. Please retry.')
+      }
+      await getParameters(address)
+    } catch (error) {
+      showError('Sorry, claim failed. Please retry.')
+      console.error('Error during claim transaction:', error)
+    }
+  }
+
+  return {
+    getParameters,
+    claim,
+    reward,
+  }
+}

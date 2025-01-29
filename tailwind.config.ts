@@ -82,3 +82,88 @@ const config: Config = {
         'mission-left': {
           '0%': { transform: 'translateX(0)' },
           '100%': { transform: 'translateX(-100%)' },
+        },
+        'mission-right': {
+          '0%': { transform: 'translateX(-100%)' },
+          '100%': { transform: 'translateX(0)' },
+        },
+        line: {
+          '0%': { transform: 'translateY(-100%)' },
+          '100%': { transform: 'translateY(100vh)' },
+        },
+        'spin-border': {
+          '0%': {
+            right: '95%',
+            top: '-50%',
+            transform: 'rotate(0)',
+            transformOrigin: 'right center',
+          },
+          '45%': {
+            right: '5%',
+            top: '-50%',
+            transform: 'rotate(0)',
+            transformOrigin: 'right center',
+          },
+          '50%': {
+            right: '5%',
+            top: '50%',
+            transform: 'rotate(180deg)',
+            transformOrigin: 'right center',
+          },
+          '95%': {
+            right: '95%',
+            top: '50%',
+            transform: 'rotate(180deg)',
+            transformOrigin: 'right center',
+          },
+          '100%': {
+            right: '95%',
+            top: '-50%',
+            transform: 'rotate(360deg)',
+            transformOrigin: 'right center',
+          },
+        },
+        'spin-border-reverse': {
+          '0%': {
+            right: '5%',
+            top: '50%',
+            transform: 'rotate(-180deg)',
+            transformOrigin: 'right center',
+          },
+          '45%': {
+            right: '95%',
+            top: '50%',
+            transform: 'rotate(-180deg)',
+            transformOrigin: 'right center',
+          },
+          '50%': {
+            right: '95%',
+            top: '-50%',
+            transform: 'rotate(0deg)',
+            transformOrigin: 'right center',
+          },
+          '95%': {
+            right: '5%',
+            top: '-50%',
+            transform: 'rotate(0deg)',
+            transformOrigin: 'right center',
+          },
+          '100%': {
+            right: '5%',
+            top: '50%',
+            transform: 'rotate(180deg)',
+            transformOrigin: 'right center',
+          },
+        },
+      },
+      colors: {
+        primary: '#0D0C00',
+        // secondary: '#666',
+        // tertiary: '#999',
+        yellow: '#FFDA00',
+      },
+    },
+  },
+  plugins: [],
+}
+export default config
