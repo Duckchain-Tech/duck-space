@@ -32,3 +32,33 @@ export function TypingText({
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    if (!startTyping) return
+
+    let i = 0
+    let cancelled = false
+
+    function typeNext() {
+      if (cancelled || i >= safeText.length) return
+      const nextChar = safeText[i]
+      if (nextChar === undefined) return
+
+      setDisplayedText((prev) => prev + nextChar)
+      i++
+      setTimeout(typeNext, speed)
+    }
+
+    const timer = setTimeout(typeNext, speed)
+
+    return () => {
+      cancelled = true
+      clearTimeout(timer)
+    }
+  }, [startTyping, safeText, speed])
+
+  return (
+    <p ref={ref} className={className}>
+      {displayedText}
+    </p>
+  )
+}
