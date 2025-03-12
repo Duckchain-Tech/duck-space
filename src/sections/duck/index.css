@@ -33,3 +33,37 @@
     transform: translateZ(0);
   }
 }
+
+.animate-scalc {
+  animation: animate-scalc 4.5s linear infinite;
+}
+
+@keyframes animate-scalc {
+
+  0%,
+  100% {
+    transform: scale(0.85);
+  }
+
+  25% {
+    transform: scale(0.95);
+  }
+
+  50% {
+    transform: scale(1);
+  }
+
+  75% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes scroll-loop-left {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}

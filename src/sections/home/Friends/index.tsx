@@ -64,3 +64,37 @@ export default function Friends() {
               href={social.href}
               key={index}
               className={twMerge(
+                index % 2 === 0 ? 'mb-[4%]' : 'mt-[4%]',
+                'w-[14.417%] transition-all duration-300',
+                'text-center text-[#CFCFCF] hover:text-primary',
+                position.rate >= 0.95 + index * 0.015
+                  ? 'opacity-100'
+                  : 'opacity-0',
+              )}
+            >
+              {social.icon}
+            </a>
+          ))}
+        </div>
+        <div className="mx-auto max-w-[1200px] px-4 font-Exo2">
+          <div className="">
+            <div className="flex items-center leading-[1.3]">
+              <SvgLogo className="h-4 w-4 md:h-6 md:w-6" />
+              <span className="ml-1 text-[16px] font-medium text-[#0D0C00] md:ml-3 md:text-[24px]">
+                DuckChain
+              </span>
+            </div>
+            <div className="text-[10px] leading-[1.6] text-[#0D0C00] text-opacity-60 md:text-[14px]">
+              Bridging Telegram users into crypto via AI, EVM, and next-gen
+              tools.
+            </div>
+          </div>
+          <hr className="my-2 border-t-[#0D0C00] opacity-[0.12] md:my-3" />
+          <div className="pb-4 text-right text-[11px] font-semibold leading-[1.6] text-[#0D0C00] text-opacity-80 md:pb-5 md:text-[16px]">
+            © 2026 DuckChain. All rights reserved
+          </div>
+        </div>
+      </footer>
+    </section>
+  )
+}
