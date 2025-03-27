@@ -1759,3 +1759,883 @@ export function loadMsgGasSet(slice: Slice) {
   let _gasConsumption = sc_0.loadCoins();
   return { $$type: 'MsgGasSet' as const, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption };
 }
+
+function loadTupleMsgGasSet(source: TupleReader) {
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  return { $$type: 'MsgGasSet' as const, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption };
+}
+
+function loadGetterTupleMsgGasSet(source: TupleReader) {
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  return { $$type: 'MsgGasSet' as const, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption };
+}
+
+function storeTupleMsgGasSet(source: MsgGasSet) {
+  let builder = new TupleBuilder();
+  builder.writeNumber(source.minTonForStorage);
+  builder.writeNumber(source.gasConsumption);
+  return builder.build();
+}
+
+function dictValueParserMsgGasSet(): DictionaryValue<MsgGasSet> {
+  return {
+      serialize: (src, builder) => {
+          builder.storeRef(beginCell().store(storeMsgGasSet(src)).endCell());
+      },
+      parse: (src) => {
+          return loadMsgGasSet(src.loadRef().beginParse());
+      }
+  }
+}
+
+export type MsgGasSetSub = {
+  $$type: 'MsgGasSetSub';
+  addr: Address;
+  minTonForStorage: bigint;
+  gasConsumption: bigint;
+}
+
+export function storeMsgGasSetSub(src: MsgGasSetSub) {
+  return (builder: Builder) => {
+      let b_0 = builder;
+      b_0.storeUint(277599663, 32);
+      b_0.storeAddress(src.addr);
+      b_0.storeCoins(src.minTonForStorage);
+      b_0.storeCoins(src.gasConsumption);
+  };
+}
+
+export function loadMsgGasSetSub(slice: Slice) {
+  let sc_0 = slice;
+  if (sc_0.loadUint(32) !== 277599663) { throw Error('Invalid prefix'); }
+  let _addr = sc_0.loadAddress();
+  let _minTonForStorage = sc_0.loadCoins();
+  let _gasConsumption = sc_0.loadCoins();
+  return { $$type: 'MsgGasSetSub' as const, addr: _addr, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption };
+}
+
+function loadTupleMsgGasSetSub(source: TupleReader) {
+  let _addr = source.readAddress();
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  return { $$type: 'MsgGasSetSub' as const, addr: _addr, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption };
+}
+
+function loadGetterTupleMsgGasSetSub(source: TupleReader) {
+  let _addr = source.readAddress();
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  return { $$type: 'MsgGasSetSub' as const, addr: _addr, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption };
+}
+
+function storeTupleMsgGasSetSub(source: MsgGasSetSub) {
+  let builder = new TupleBuilder();
+  builder.writeAddress(source.addr);
+  builder.writeNumber(source.minTonForStorage);
+  builder.writeNumber(source.gasConsumption);
+  return builder.build();
+}
+
+function dictValueParserMsgGasSetSub(): DictionaryValue<MsgGasSetSub> {
+  return {
+      serialize: (src, builder) => {
+          builder.storeRef(beginCell().store(storeMsgGasSetSub(src)).endCell());
+      },
+      parse: (src) => {
+          return loadMsgGasSetSub(src.loadRef().beginParse());
+      }
+  }
+}
+
+export type StakeData = {
+  $$type: 'StakeData';
+  sumNum: bigint;
+  sumStakeAmount: bigint;
+  lastStakeAmount: bigint;
+  minStakeTime: bigint;
+  bStart: boolean;
+  startTime: bigint;
+  endTime: bigint;
+  bPause: boolean;
+  minTonForStorage: bigint;
+  gasConsumption: bigint;
+  jettonWallet: Address;
+}
+
+export function storeStakeData(src: StakeData) {
+  return (builder: Builder) => {
+      let b_0 = builder;
+      b_0.storeUint(src.sumNum, 64);
+      b_0.storeCoins(src.sumStakeAmount);
+      b_0.storeCoins(src.lastStakeAmount);
+      b_0.storeUint(src.minStakeTime, 32);
+      b_0.storeBit(src.bStart);
+      b_0.storeUint(src.startTime, 32);
+      b_0.storeUint(src.endTime, 32);
+      b_0.storeBit(src.bPause);
+      b_0.storeCoins(src.minTonForStorage);
+      b_0.storeCoins(src.gasConsumption);
+      b_0.storeAddress(src.jettonWallet);
+  };
+}
+
+export function loadStakeData(slice: Slice) {
+  let sc_0 = slice;
+  let _sumNum = sc_0.loadUintBig(64);
+  let _sumStakeAmount = sc_0.loadCoins();
+  let _lastStakeAmount = sc_0.loadCoins();
+  let _minStakeTime = sc_0.loadUintBig(32);
+  let _bStart = sc_0.loadBit();
+  let _startTime = sc_0.loadUintBig(32);
+  let _endTime = sc_0.loadUintBig(32);
+  let _bPause = sc_0.loadBit();
+  let _minTonForStorage = sc_0.loadCoins();
+  let _gasConsumption = sc_0.loadCoins();
+  let _jettonWallet = sc_0.loadAddress();
+  return { $$type: 'StakeData' as const, sumNum: _sumNum, sumStakeAmount: _sumStakeAmount, lastStakeAmount: _lastStakeAmount, minStakeTime: _minStakeTime, bStart: _bStart, startTime: _startTime, endTime: _endTime, bPause: _bPause, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption, jettonWallet: _jettonWallet };
+}
+
+function loadTupleStakeData(source: TupleReader) {
+  let _sumNum = source.readBigNumber();
+  let _sumStakeAmount = source.readBigNumber();
+  let _lastStakeAmount = source.readBigNumber();
+  let _minStakeTime = source.readBigNumber();
+  let _bStart = source.readBoolean();
+  let _startTime = source.readBigNumber();
+  let _endTime = source.readBigNumber();
+  let _bPause = source.readBoolean();
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  let _jettonWallet = source.readAddress();
+  return { $$type: 'StakeData' as const, sumNum: _sumNum, sumStakeAmount: _sumStakeAmount, lastStakeAmount: _lastStakeAmount, minStakeTime: _minStakeTime, bStart: _bStart, startTime: _startTime, endTime: _endTime, bPause: _bPause, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption, jettonWallet: _jettonWallet };
+}
+
+function loadGetterTupleStakeData(source: TupleReader) {
+  let _sumNum = source.readBigNumber();
+  let _sumStakeAmount = source.readBigNumber();
+  let _lastStakeAmount = source.readBigNumber();
+  let _minStakeTime = source.readBigNumber();
+  let _bStart = source.readBoolean();
+  let _startTime = source.readBigNumber();
+  let _endTime = source.readBigNumber();
+  let _bPause = source.readBoolean();
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  let _jettonWallet = source.readAddress();
+  return { $$type: 'StakeData' as const, sumNum: _sumNum, sumStakeAmount: _sumStakeAmount, lastStakeAmount: _lastStakeAmount, minStakeTime: _minStakeTime, bStart: _bStart, startTime: _startTime, endTime: _endTime, bPause: _bPause, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption, jettonWallet: _jettonWallet };
+}
+
+function storeTupleStakeData(source: StakeData) {
+  let builder = new TupleBuilder();
+  builder.writeNumber(source.sumNum);
+  builder.writeNumber(source.sumStakeAmount);
+  builder.writeNumber(source.lastStakeAmount);
+  builder.writeNumber(source.minStakeTime);
+  builder.writeBoolean(source.bStart);
+  builder.writeNumber(source.startTime);
+  builder.writeNumber(source.endTime);
+  builder.writeBoolean(source.bPause);
+  builder.writeNumber(source.minTonForStorage);
+  builder.writeNumber(source.gasConsumption);
+  builder.writeAddress(source.jettonWallet);
+  return builder.build();
+}
+
+function dictValueParserStakeData(): DictionaryValue<StakeData> {
+  return {
+      serialize: (src, builder) => {
+          builder.storeRef(beginCell().store(storeStakeData(src)).endCell());
+      },
+      parse: (src) => {
+          return loadStakeData(src.loadRef().beginParse());
+      }
+  }
+}
+
+export type MsgStakeAddrWidthdwaw = {
+  $$type: 'MsgStakeAddrWidthdwaw';
+  amount: bigint;
+  addr: Address;
+}
+
+export function storeMsgStakeAddrWidthdwaw(src: MsgStakeAddrWidthdwaw) {
+  return (builder: Builder) => {
+      let b_0 = builder;
+      b_0.storeUint(4257631525, 32);
+      b_0.storeCoins(src.amount);
+      b_0.storeAddress(src.addr);
+  };
+}
+
+export function loadMsgStakeAddrWidthdwaw(slice: Slice) {
+  let sc_0 = slice;
+  if (sc_0.loadUint(32) !== 4257631525) { throw Error('Invalid prefix'); }
+  let _amount = sc_0.loadCoins();
+  let _addr = sc_0.loadAddress();
+  return { $$type: 'MsgStakeAddrWidthdwaw' as const, amount: _amount, addr: _addr };
+}
+
+function loadTupleMsgStakeAddrWidthdwaw(source: TupleReader) {
+  let _amount = source.readBigNumber();
+  let _addr = source.readAddress();
+  return { $$type: 'MsgStakeAddrWidthdwaw' as const, amount: _amount, addr: _addr };
+}
+
+function loadGetterTupleMsgStakeAddrWidthdwaw(source: TupleReader) {
+  let _amount = source.readBigNumber();
+  let _addr = source.readAddress();
+  return { $$type: 'MsgStakeAddrWidthdwaw' as const, amount: _amount, addr: _addr };
+}
+
+function storeTupleMsgStakeAddrWidthdwaw(source: MsgStakeAddrWidthdwaw) {
+  let builder = new TupleBuilder();
+  builder.writeNumber(source.amount);
+  builder.writeAddress(source.addr);
+  return builder.build();
+}
+
+function dictValueParserMsgStakeAddrWidthdwaw(): DictionaryValue<MsgStakeAddrWidthdwaw> {
+  return {
+      serialize: (src, builder) => {
+          builder.storeRef(beginCell().store(storeMsgStakeAddrWidthdwaw(src)).endCell());
+      },
+      parse: (src) => {
+          return loadMsgStakeAddrWidthdwaw(src.loadRef().beginParse());
+      }
+  }
+}
+
+export type MsgStakeAddrDel = {
+  $$type: 'MsgStakeAddrDel';
+  addr: Address;
+}
+
+export function storeMsgStakeAddrDel(src: MsgStakeAddrDel) {
+  return (builder: Builder) => {
+      let b_0 = builder;
+      b_0.storeUint(649170051, 32);
+      b_0.storeAddress(src.addr);
+  };
+}
+
+export function loadMsgStakeAddrDel(slice: Slice) {
+  let sc_0 = slice;
+  if (sc_0.loadUint(32) !== 649170051) { throw Error('Invalid prefix'); }
+  let _addr = sc_0.loadAddress();
+  return { $$type: 'MsgStakeAddrDel' as const, addr: _addr };
+}
+
+function loadTupleMsgStakeAddrDel(source: TupleReader) {
+  let _addr = source.readAddress();
+  return { $$type: 'MsgStakeAddrDel' as const, addr: _addr };
+}
+
+function loadGetterTupleMsgStakeAddrDel(source: TupleReader) {
+  let _addr = source.readAddress();
+  return { $$type: 'MsgStakeAddrDel' as const, addr: _addr };
+}
+
+function storeTupleMsgStakeAddrDel(source: MsgStakeAddrDel) {
+  let builder = new TupleBuilder();
+  builder.writeAddress(source.addr);
+  return builder.build();
+}
+
+function dictValueParserMsgStakeAddrDel(): DictionaryValue<MsgStakeAddrDel> {
+  return {
+      serialize: (src, builder) => {
+          builder.storeRef(beginCell().store(storeMsgStakeAddrDel(src)).endCell());
+      },
+      parse: (src) => {
+          return loadMsgStakeAddrDel(src.loadRef().beginParse());
+      }
+  }
+}
+
+export type MsgSubStakeAddrDel = {
+  $$type: 'MsgSubStakeAddrDel';
+  addr: Address;
+}
+
+export function storeMsgSubStakeAddrDel(src: MsgSubStakeAddrDel) {
+  return (builder: Builder) => {
+      let b_0 = builder;
+      b_0.storeUint(3160517852, 32);
+      b_0.storeAddress(src.addr);
+  };
+}
+
+export function loadMsgSubStakeAddrDel(slice: Slice) {
+  let sc_0 = slice;
+  if (sc_0.loadUint(32) !== 3160517852) { throw Error('Invalid prefix'); }
+  let _addr = sc_0.loadAddress();
+  return { $$type: 'MsgSubStakeAddrDel' as const, addr: _addr };
+}
+
+function loadTupleMsgSubStakeAddrDel(source: TupleReader) {
+  let _addr = source.readAddress();
+  return { $$type: 'MsgSubStakeAddrDel' as const, addr: _addr };
+}
+
+function loadGetterTupleMsgSubStakeAddrDel(source: TupleReader) {
+  let _addr = source.readAddress();
+  return { $$type: 'MsgSubStakeAddrDel' as const, addr: _addr };
+}
+
+function storeTupleMsgSubStakeAddrDel(source: MsgSubStakeAddrDel) {
+  let builder = new TupleBuilder();
+  builder.writeAddress(source.addr);
+  return builder.build();
+}
+
+function dictValueParserMsgSubStakeAddrDel(): DictionaryValue<MsgSubStakeAddrDel> {
+  return {
+      serialize: (src, builder) => {
+          builder.storeRef(beginCell().store(storeMsgSubStakeAddrDel(src)).endCell());
+      },
+      parse: (src) => {
+          return loadMsgSubStakeAddrDel(src.loadRef().beginParse());
+      }
+  }
+}
+
+export type StakeJettonContract$Data = {
+  $$type: 'StakeJettonContract$Data';
+  defId: bigint;
+  owner: Address;
+  jettonWallet: Address | null;
+  minTonForStorage: bigint;
+  gasConsumption: bigint;
+  sumNum: bigint;
+  sumStakeAmount: bigint;
+  lastStakeAmount: bigint;
+  bStart: boolean;
+  startTime: bigint;
+  endTime: bigint;
+  bPause: boolean;
+}
+
+export function storeStakeJettonContract$Data(src: StakeJettonContract$Data) {
+  return (builder: Builder) => {
+      let b_0 = builder;
+      b_0.storeInt(src.defId, 257);
+      b_0.storeAddress(src.owner);
+      b_0.storeAddress(src.jettonWallet);
+      let b_1 = new Builder();
+      b_1.storeInt(src.minTonForStorage, 257);
+      b_1.storeInt(src.gasConsumption, 257);
+      b_1.storeUint(src.sumNum, 64);
+      b_1.storeCoins(src.sumStakeAmount);
+      b_1.storeCoins(src.lastStakeAmount);
+      b_1.storeBit(src.bStart);
+      b_1.storeUint(src.startTime, 32);
+      b_1.storeUint(src.endTime, 32);
+      b_1.storeBit(src.bPause);
+      b_0.storeRef(b_1.endCell());
+  };
+}
+
+export function loadStakeJettonContract$Data(slice: Slice) {
+  let sc_0 = slice;
+  let _defId = sc_0.loadIntBig(257);
+  let _owner = sc_0.loadAddress();
+  let _jettonWallet = sc_0.loadMaybeAddress();
+  let sc_1 = sc_0.loadRef().beginParse();
+  let _minTonForStorage = sc_1.loadIntBig(257);
+  let _gasConsumption = sc_1.loadIntBig(257);
+  let _sumNum = sc_1.loadUintBig(64);
+  let _sumStakeAmount = sc_1.loadCoins();
+  let _lastStakeAmount = sc_1.loadCoins();
+  let _bStart = sc_1.loadBit();
+  let _startTime = sc_1.loadUintBig(32);
+  let _endTime = sc_1.loadUintBig(32);
+  let _bPause = sc_1.loadBit();
+  return { $$type: 'StakeJettonContract$Data' as const, defId: _defId, owner: _owner, jettonWallet: _jettonWallet, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption, sumNum: _sumNum, sumStakeAmount: _sumStakeAmount, lastStakeAmount: _lastStakeAmount, bStart: _bStart, startTime: _startTime, endTime: _endTime, bPause: _bPause };
+}
+
+function loadTupleStakeJettonContract$Data(source: TupleReader) {
+  let _defId = source.readBigNumber();
+  let _owner = source.readAddress();
+  let _jettonWallet = source.readAddressOpt();
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  let _sumNum = source.readBigNumber();
+  let _sumStakeAmount = source.readBigNumber();
+  let _lastStakeAmount = source.readBigNumber();
+  let _bStart = source.readBoolean();
+  let _startTime = source.readBigNumber();
+  let _endTime = source.readBigNumber();
+  let _bPause = source.readBoolean();
+  return { $$type: 'StakeJettonContract$Data' as const, defId: _defId, owner: _owner, jettonWallet: _jettonWallet, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption, sumNum: _sumNum, sumStakeAmount: _sumStakeAmount, lastStakeAmount: _lastStakeAmount, bStart: _bStart, startTime: _startTime, endTime: _endTime, bPause: _bPause };
+}
+
+function loadGetterTupleStakeJettonContract$Data(source: TupleReader) {
+  let _defId = source.readBigNumber();
+  let _owner = source.readAddress();
+  let _jettonWallet = source.readAddressOpt();
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  let _sumNum = source.readBigNumber();
+  let _sumStakeAmount = source.readBigNumber();
+  let _lastStakeAmount = source.readBigNumber();
+  let _bStart = source.readBoolean();
+  let _startTime = source.readBigNumber();
+  let _endTime = source.readBigNumber();
+  let _bPause = source.readBoolean();
+  return { $$type: 'StakeJettonContract$Data' as const, defId: _defId, owner: _owner, jettonWallet: _jettonWallet, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption, sumNum: _sumNum, sumStakeAmount: _sumStakeAmount, lastStakeAmount: _lastStakeAmount, bStart: _bStart, startTime: _startTime, endTime: _endTime, bPause: _bPause };
+}
+
+function storeTupleStakeJettonContract$Data(source: StakeJettonContract$Data) {
+  let builder = new TupleBuilder();
+  builder.writeNumber(source.defId);
+  builder.writeAddress(source.owner);
+  builder.writeAddress(source.jettonWallet);
+  builder.writeNumber(source.minTonForStorage);
+  builder.writeNumber(source.gasConsumption);
+  builder.writeNumber(source.sumNum);
+  builder.writeNumber(source.sumStakeAmount);
+  builder.writeNumber(source.lastStakeAmount);
+  builder.writeBoolean(source.bStart);
+  builder.writeNumber(source.startTime);
+  builder.writeNumber(source.endTime);
+  builder.writeBoolean(source.bPause);
+  return builder.build();
+}
+
+function dictValueParserStakeJettonContract$Data(): DictionaryValue<StakeJettonContract$Data> {
+  return {
+      serialize: (src, builder) => {
+          builder.storeRef(beginCell().store(storeStakeJettonContract$Data(src)).endCell());
+      },
+      parse: (src) => {
+          return loadStakeJettonContract$Data(src.loadRef().beginParse());
+      }
+  }
+}
+
+export type StakeDataAddress = {
+  $$type: 'StakeDataAddress';
+  stakeAddress: Address;
+  owner: Address;
+  bStake: boolean;
+  minTonForStorage: bigint;
+  gasConsumption: bigint;
+}
+
+export function storeStakeDataAddress(src: StakeDataAddress) {
+  return (builder: Builder) => {
+      let b_0 = builder;
+      b_0.storeAddress(src.stakeAddress);
+      b_0.storeAddress(src.owner);
+      b_0.storeBit(src.bStake);
+      b_0.storeCoins(src.minTonForStorage);
+      b_0.storeCoins(src.gasConsumption);
+  };
+}
+
+export function loadStakeDataAddress(slice: Slice) {
+  let sc_0 = slice;
+  let _stakeAddress = sc_0.loadAddress();
+  let _owner = sc_0.loadAddress();
+  let _bStake = sc_0.loadBit();
+  let _minTonForStorage = sc_0.loadCoins();
+  let _gasConsumption = sc_0.loadCoins();
+  return { $$type: 'StakeDataAddress' as const, stakeAddress: _stakeAddress, owner: _owner, bStake: _bStake, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption };
+}
+
+function loadTupleStakeDataAddress(source: TupleReader) {
+  let _stakeAddress = source.readAddress();
+  let _owner = source.readAddress();
+  let _bStake = source.readBoolean();
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  return { $$type: 'StakeDataAddress' as const, stakeAddress: _stakeAddress, owner: _owner, bStake: _bStake, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption };
+}
+
+function loadGetterTupleStakeDataAddress(source: TupleReader) {
+  let _stakeAddress = source.readAddress();
+  let _owner = source.readAddress();
+  let _bStake = source.readBoolean();
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  return { $$type: 'StakeDataAddress' as const, stakeAddress: _stakeAddress, owner: _owner, bStake: _bStake, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption };
+}
+
+function storeTupleStakeDataAddress(source: StakeDataAddress) {
+  let builder = new TupleBuilder();
+  builder.writeAddress(source.stakeAddress);
+  builder.writeAddress(source.owner);
+  builder.writeBoolean(source.bStake);
+  builder.writeNumber(source.minTonForStorage);
+  builder.writeNumber(source.gasConsumption);
+  return builder.build();
+}
+
+function dictValueParserStakeDataAddress(): DictionaryValue<StakeDataAddress> {
+  return {
+      serialize: (src, builder) => {
+          builder.storeRef(beginCell().store(storeStakeDataAddress(src)).endCell());
+      },
+      parse: (src) => {
+          return loadStakeDataAddress(src.loadRef().beginParse());
+      }
+  }
+}
+
+export type StakeRecord = {
+  $$type: 'StakeRecord';
+  amount: bigint;
+  stakeTime: bigint;
+  info: Slice;
+}
+
+export function storeStakeRecord(src: StakeRecord) {
+  return (builder: Builder) => {
+      let b_0 = builder;
+      b_0.storeCoins(src.amount);
+      b_0.storeUint(src.stakeTime, 32);
+      b_0.storeBuilder(src.info.asBuilder());
+  };
+}
+
+export function loadStakeRecord(slice: Slice) {
+  let sc_0 = slice;
+  let _amount = sc_0.loadCoins();
+  let _stakeTime = sc_0.loadUintBig(32);
+  let _info = sc_0;
+  return { $$type: 'StakeRecord' as const, amount: _amount, stakeTime: _stakeTime, info: _info };
+}
+
+function loadTupleStakeRecord(source: TupleReader) {
+  let _amount = source.readBigNumber();
+  let _stakeTime = source.readBigNumber();
+  let _info = source.readCell().asSlice();
+  return { $$type: 'StakeRecord' as const, amount: _amount, stakeTime: _stakeTime, info: _info };
+}
+
+function loadGetterTupleStakeRecord(source: TupleReader) {
+  let _amount = source.readBigNumber();
+  let _stakeTime = source.readBigNumber();
+  let _info = source.readCell().asSlice();
+  return { $$type: 'StakeRecord' as const, amount: _amount, stakeTime: _stakeTime, info: _info };
+}
+
+function storeTupleStakeRecord(source: StakeRecord) {
+  let builder = new TupleBuilder();
+  builder.writeNumber(source.amount);
+  builder.writeNumber(source.stakeTime);
+  builder.writeSlice(source.info.asCell());
+  return builder.build();
+}
+
+function dictValueParserStakeRecord(): DictionaryValue<StakeRecord> {
+  return {
+      serialize: (src, builder) => {
+          builder.storeRef(beginCell().store(storeStakeRecord(src)).endCell());
+      },
+      parse: (src) => {
+          return loadStakeRecord(src.loadRef().beginParse());
+      }
+  }
+}
+
+export type StakeJettonSubContract$Data = {
+  $$type: 'StakeJettonSubContract$Data';
+  minTonForStorage: bigint;
+  gasConsumption: bigint;
+  owner: Address;
+  master: Address;
+  bStake: boolean;
+  index: bigint;
+  stake_record: Dictionary<bigint, StakeRecord>;
+}
+
+export function storeStakeJettonSubContract$Data(src: StakeJettonSubContract$Data) {
+  return (builder: Builder) => {
+      let b_0 = builder;
+      b_0.storeInt(src.minTonForStorage, 257);
+      b_0.storeInt(src.gasConsumption, 257);
+      b_0.storeAddress(src.owner);
+      let b_1 = new Builder();
+      b_1.storeAddress(src.master);
+      b_1.storeBit(src.bStake);
+      b_1.storeUint(src.index, 32);
+      b_1.storeDict(src.stake_record, Dictionary.Keys.BigInt(257), dictValueParserStakeRecord());
+      b_0.storeRef(b_1.endCell());
+  };
+}
+
+export function loadStakeJettonSubContract$Data(slice: Slice) {
+  let sc_0 = slice;
+  let _minTonForStorage = sc_0.loadIntBig(257);
+  let _gasConsumption = sc_0.loadIntBig(257);
+  let _owner = sc_0.loadAddress();
+  let sc_1 = sc_0.loadRef().beginParse();
+  let _master = sc_1.loadAddress();
+  let _bStake = sc_1.loadBit();
+  let _index = sc_1.loadUintBig(32);
+  let _stake_record = Dictionary.load(Dictionary.Keys.BigInt(257), dictValueParserStakeRecord(), sc_1);
+  return { $$type: 'StakeJettonSubContract$Data' as const, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption, owner: _owner, master: _master, bStake: _bStake, index: _index, stake_record: _stake_record };
+}
+
+function loadTupleStakeJettonSubContract$Data(source: TupleReader) {
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  let _owner = source.readAddress();
+  let _master = source.readAddress();
+  let _bStake = source.readBoolean();
+  let _index = source.readBigNumber();
+  let _stake_record = Dictionary.loadDirect(Dictionary.Keys.BigInt(257), dictValueParserStakeRecord(), source.readCellOpt());
+  return { $$type: 'StakeJettonSubContract$Data' as const, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption, owner: _owner, master: _master, bStake: _bStake, index: _index, stake_record: _stake_record };
+}
+
+function loadGetterTupleStakeJettonSubContract$Data(source: TupleReader) {
+  let _minTonForStorage = source.readBigNumber();
+  let _gasConsumption = source.readBigNumber();
+  let _owner = source.readAddress();
+  let _master = source.readAddress();
+  let _bStake = source.readBoolean();
+  let _index = source.readBigNumber();
+  let _stake_record = Dictionary.loadDirect(Dictionary.Keys.BigInt(257), dictValueParserStakeRecord(), source.readCellOpt());
+  return { $$type: 'StakeJettonSubContract$Data' as const, minTonForStorage: _minTonForStorage, gasConsumption: _gasConsumption, owner: _owner, master: _master, bStake: _bStake, index: _index, stake_record: _stake_record };
+}
+
+function storeTupleStakeJettonSubContract$Data(source: StakeJettonSubContract$Data) {
+  let builder = new TupleBuilder();
+  builder.writeNumber(source.minTonForStorage);
+  builder.writeNumber(source.gasConsumption);
+  builder.writeAddress(source.owner);
+  builder.writeAddress(source.master);
+  builder.writeBoolean(source.bStake);
+  builder.writeNumber(source.index);
+  builder.writeCell(source.stake_record.size > 0 ? beginCell().storeDictDirect(source.stake_record, Dictionary.Keys.BigInt(257), dictValueParserStakeRecord()).endCell() : null);
+  return builder.build();
+}
+
+function dictValueParserStakeJettonSubContract$Data(): DictionaryValue<StakeJettonSubContract$Data> {
+  return {
+      serialize: (src, builder) => {
+          builder.storeRef(beginCell().store(storeStakeJettonSubContract$Data(src)).endCell());
+      },
+      parse: (src) => {
+          return loadStakeJettonSubContract$Data(src.loadRef().beginParse());
+      }
+  }
+}
+
+type StakeJettonSubContract_init_args = {
+  $$type: 'StakeJettonSubContract_init_args';
+  owner: Address;
+  master: Address;
+}
+
+function initStakeJettonSubContract_init_args(src: StakeJettonSubContract_init_args) {
+  return (builder: Builder) => {
+      let b_0 = builder;
+      b_0.storeAddress(src.owner);
+      b_0.storeAddress(src.master);
+  };
+}
+
+async function StakeJettonSubContract_init(owner: Address, master: Address) {
+  const __code = Cell.fromBase64('te6ccgECGwEABEUAART/APSkE/S88sgLAQIBYgIDA3rQAdDTAwFxsKMB+kABINdJgQELuvLgiCDXCwoggQT/uvLQiYMJuvLgiFRQUwNvBPhhAvhi2zxVFts88uCCFwQFAgEgDxADuAGSMH/gcCHXScIflTAg1wsf3iDAACLXScEhsJJbf+AgghDy/6PJuo6dMNMfAYIQ8v+jybry4IH6ANMf0x9RM0MwbBTbPH/gIIIQEIvVr7rjAoIQvGGs3LrjAjBwBgcIAMzI+EMBzH8BygBVYFBngQEBzwAUgQEBzwBYINdJgQELuvLgiCDXCwoggQT/uvLQiYMJuvLgiM8WyFgg10mBAQu68uCIINcLCiCBBP+68tCJgwm68uCIzxYSygASyx8S9ADJAczJ7VQEpDE1+EFvJDAyJ4IAptQCxwXy9FmBAQEGyFUgWvoCEssfAc8WyVQkMCBulTBZ9FowlEEz9BXiAaR/UCPbPCDCAI8OcnCIKFUwFEMwbW3bPDCRMOIJCg0LAa4w0x8BghAQi9WvuvLggfpAASDXSYEBC7ry4Igg1wsKIIEE/7ry0ImDCbry4IgB+gD6AFUgbBM4OPhBbyQQI18DJYIAptQCxwXy9HBwgEIQI21tbds8MH8NAZrTHwGCELxhrNy68uCB+kABINdJgQELuvLgiCDXCwoggQT/uvLQiYMJuvLgiDH4QW8kECNfAyWCAKbUAscF8vRwcIEAghAjbW1t2zwwfw0AHvgnbxAhoSi2CFKAoSegoQAoAAAAAE1zZ1N1YlN0YWtlIGRvbmUBMojIgljAAAAAAAAAAAAAAAABActnzMlw+wAMAB4AAAAATXNnU3ViU3Rha2UByshxAcoBUAcBygBwAcoCUAUg10mBAQu68uCIINcLCiCBBP+68tCJgwm68uCIzxZQA/oCcAHKaCNus5F/kyRus+KXMzMBcAHKAOMNIW6znH8BygABIG7y0IABzJUxcAHKAOLJAfsIDgCYfwHKAMhwAcoAcAHKACRus51/AcoABCBu8tCAUATMljQDcAHKAOIkbrOdfwHKAAQgbvLQgFAEzJY0A3ABygDicAHKAAJ/AcoAAslYzAIRv5cu2ebZ42OsFxECASASEwAM+ChUdTcpAhG5bA2zzbPGxxgXFAIBxxUWAAj4J28QABCqvu1E0NIAAQIQqtzbPNs8bHEXGAHo7UTQ1AH4Y9IAAY5cgQEB1wCBAQHXAPpAASDXSYEBC7ry4Igg1wsKIIEE/7ry0ImDCbry4IgB1AHQ+kABINdJgQELuvLgiCDXCwoggQT/uvLQiYMJuvLgiAHSANMf9AQwEEcQRhBFbBfg+CjXCwqDCbry4IkZAAIgAYr6QAEg10mBAQu68uCIINcLCiCBBP+68tCJgwm68uCIAfpAASDXSYEBC7ry4Igg1wsKIIEE/7ry0ImDCbry4IgSAtEB2zwaABaCCTEtAFICE3BwbQ==');
+  const __system = Cell.fromBase64('te6cckECHQEABE8AAQHAAQEFoSPhAgEU/wD0pBP0vPLICwMCAWIEEAN60AHQ0wMBcbCjAfpAASDXSYEBC7ry4Igg1wsKIIEE/7ry0ImDCbry4IhUUFMDbwT4YQL4Yts8VRbbPPLgghkFDwO4AZIwf+BwIddJwh+VMCDXCx/eIMAAItdJwSGwklt/4CCCEPL/o8m6jp0w0x8BghDy/6PJuvLggfoA0x/TH1EzQzBsFNs8f+AgghAQi9WvuuMCghC8YazcuuMCMHAGCwwEpDE1+EFvJDAyJ4IAptQCxwXy9FmBAQEGyFUgWvoCEssfAc8WyVQkMCBulTBZ9FowlEEz9BXiAaR/UCPbPCDCAI8OcnCIKFUwFEMwbW3bPDCRMOIHCA0JAB74J28QIaEotghSgKEnoKEAKAAAAABNc2dTdWJTdGFrZSBkb25lATKIyIJYwAAAAAAAAAAAAAAAAQHLZ8zJcPsACgAeAAAAAE1zZ1N1YlN0YWtlAa4w0x8BghAQi9WvuvLggfpAASDXSYEBC7ry4Igg1wsKIIEE/7ry0ImDCbry4IgB+gD6AFUgbBM4OPhBbyQQI18DJYIAptQCxwXy9HBwgEIQI21tbds8MH8NAZrTHwGCELxhrNy68uCB+kABINdJgQELuvLgiCDXCwoggQT/uvLQiYMJuvLgiDH4QW8kECNfAyWCAKbUAscF8vRwcIEAghAjbW1t2zwwfw0ByshxAcoBUAcBygBwAcoCUAUg10mBAQu68uCIINcLCiCBBP+68tCJgwm68uCIzxZQA/oCcAHKaCNus5F/kyRus+KXMzMBcAHKAOMNIW6znH8BygABIG7y0IABzJUxcAHKAOLJAfsIDgCYfwHKAMhwAcoAcAHKACRus51/AcoABCBu8tCAUATMljQDcAHKAOIkbrOdfwHKAAQgbvLQgFAEzJY0A3ABygDicAHKAAJ/AcoAAslYzADMyPhDAcx/AcoAVWBQZ4EBAc8AFIEBAc8AWCDXSYEBC7ry4Igg1wsKIIEE/7ry0ImDCbry4IjPFshYINdJgQELuvLgiCDXCwoggQT/uvLQiYMJuvLgiM8WEsoAEssfEvQAyQHMye1UAgEgERMCEb+XLtnm2eNjrBkSAAz4KFR1NykCASAUFgIRuWwNs82zxscYGRUACPgnbxACAccXGAAQqr7tRNDSAAECEKrc2zzbPGxxGRwB6O1E0NQB+GPSAAGOXIEBAdcAgQEB1wD6QAEg10mBAQu68uCIINcLCiCBBP+68tCJgwm68uCIAdQB0PpAASDXSYEBC7ry4Igg1wsKIIEE/7ry0ImDCbry4IgB0gDTH/QEMBBHEEYQRWwX4Pgo1wsKgwm68uCJGgGK+kABINdJgQELuvLgiCDXCwoggQT/uvLQiYMJuvLgiAH6QAEg10mBAQu68uCIINcLCiCBBP+68tCJgwm68uCIEgLRAds8GwAWggkxLQBSAhNwcG0AAiBx2OSB');
+  let builder = beginCell();
+  builder.storeRef(__system);
+  builder.storeUint(0, 1);
+  initStakeJettonSubContract_init_args({ $$type: 'StakeJettonSubContract_init_args', owner, master })(builder);
+  const __data = builder.endCell();
+  return { code: __code, data: __data };
+}
+
+const StakeJettonSubContract_errors: { [key: number]: { message: string } } = {
+  2: { message: `Stack underflow` },
+  3: { message: `Stack overflow` },
+  4: { message: `Integer overflow` },
+  5: { message: `Integer out of expected range` },
+  6: { message: `Invalid opcode` },
+  7: { message: `Type check error` },
+  8: { message: `Cell overflow` },
+  9: { message: `Cell underflow` },
+  10: { message: `Dictionary error` },
+  11: { message: `'Unknown' error` },
+  12: { message: `Fatal error` },
+  13: { message: `Out of gas error` },
+  14: { message: `Virtualization error` },
+  32: { message: `Action list is invalid` },
+  33: { message: `Action list is too long` },
+  34: { message: `Action is invalid or not supported` },
+  35: { message: `Invalid source address in outbound message` },
+  36: { message: `Invalid destination address in outbound message` },
+  37: { message: `Not enough TON` },
+  38: { message: `Not enough extra-currencies` },
+  39: { message: `Outbound message does not fit into a cell after rewriting` },
+  40: { message: `Cannot process a message` },
+  41: { message: `Library reference is null` },
+  42: { message: `Library change action error` },
+  43: { message: `Exceeded maximum number of cells in the library or the maximum depth of the Merkle tree` },
+  50: { message: `Account state size exceeded limits` },
+  128: { message: `Null reference exception` },
+  129: { message: `Invalid serialization prefix` },
+  130: { message: `Invalid incoming message` },
+  131: { message: `Constraints error` },
+  132: { message: `Access denied` },
+  133: { message: `Contract stopped` },
+  134: { message: `Invalid argument` },
+  135: { message: `Code of a contract was not found` },
+  136: { message: `Invalid address` },
+  137: { message: `Masterchain support is not enabled for this contract` },
+  3688: { message: `Not mintable` },
+  4429: { message: `Invalid sender` },
+  12241: { message: `Max supply exceeded` },
+  14009: { message: `wrong jetton wallet` },
+  14534: { message: `Not owner` },
+  16059: { message: `Invalid value` },
+  18668: { message: `Can't Mint Anymore` },
+  23951: { message: `Insufficient gas` },
+  27294: { message: `not end!` },
+  37670: { message: `already end` },
+  41067: { message: `paused` },
+  42708: { message: `Invalid sender!` },
+  43422: { message: `Invalid value - Burn` },
+  54649: { message: `need start` },
+  57218: { message: `not enough value` },
+  62972: { message: `Invalid balance` },
+}
+
+const StakeJettonSubContract_types: ABIType[] = [
+  {"name":"StateInit","header":null,"fields":[{"name":"code","type":{"kind":"simple","type":"cell","optional":false}},{"name":"data","type":{"kind":"simple","type":"cell","optional":false}}]},
+  {"name":"StdAddress","header":null,"fields":[{"name":"workchain","type":{"kind":"simple","type":"int","optional":false,"format":8}},{"name":"address","type":{"kind":"simple","type":"uint","optional":false,"format":256}}]},
+  {"name":"VarAddress","header":null,"fields":[{"name":"workchain","type":{"kind":"simple","type":"int","optional":false,"format":32}},{"name":"address","type":{"kind":"simple","type":"slice","optional":false}}]},
+  {"name":"Context","header":null,"fields":[{"name":"bounced","type":{"kind":"simple","type":"bool","optional":false}},{"name":"sender","type":{"kind":"simple","type":"address","optional":false}},{"name":"value","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"raw","type":{"kind":"simple","type":"slice","optional":false}}]},
+  {"name":"SendParameters","header":null,"fields":[{"name":"bounce","type":{"kind":"simple","type":"bool","optional":false}},{"name":"to","type":{"kind":"simple","type":"address","optional":false}},{"name":"value","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"mode","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"body","type":{"kind":"simple","type":"cell","optional":true}},{"name":"code","type":{"kind":"simple","type":"cell","optional":true}},{"name":"data","type":{"kind":"simple","type":"cell","optional":true}}]},
+  {"name":"Deploy","header":2490013878,"fields":[{"name":"queryId","type":{"kind":"simple","type":"uint","optional":false,"format":64}}]},
+  {"name":"DeployOk","header":2952335191,"fields":[{"name":"queryId","type":{"kind":"simple","type":"uint","optional":false,"format":64}}]},
+  {"name":"FactoryDeploy","header":1829761339,"fields":[{"name":"queryId","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"cashback","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"ChangeOwner","header":2174598809,"fields":[{"name":"queryId","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"newOwner","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"ChangeOwnerOk","header":846932810,"fields":[{"name":"queryId","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"newOwner","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"JettonDefaultWallet$Data","header":null,"fields":[{"name":"balance","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"owner","type":{"kind":"simple","type":"address","optional":false}},{"name":"master","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"JettonData","header":null,"fields":[{"name":"total_supply","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"mintable","type":{"kind":"simple","type":"bool","optional":false}},{"name":"owner","type":{"kind":"simple","type":"address","optional":false}},{"name":"content","type":{"kind":"simple","type":"cell","optional":false}},{"name":"wallet_code","type":{"kind":"simple","type":"cell","optional":false}}]},
+  {"name":"JettonWalletData","header":null,"fields":[{"name":"balance","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"owner","type":{"kind":"simple","type":"address","optional":false}},{"name":"master","type":{"kind":"simple","type":"address","optional":false}},{"name":"code","type":{"kind":"simple","type":"cell","optional":false}}]},
+  {"name":"TokenTransfer","header":260734629,"fields":[{"name":"query_id","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"sender","type":{"kind":"simple","type":"address","optional":false}},{"name":"response_destination","type":{"kind":"simple","type":"address","optional":true}},{"name":"custom_payload","type":{"kind":"simple","type":"cell","optional":true}},{"name":"forward_ton_amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"forward_payload","type":{"kind":"simple","type":"slice","optional":false,"format":"remainder"}}]},
+  {"name":"TokenTransferInternal","header":395134233,"fields":[{"name":"query_id","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"from","type":{"kind":"simple","type":"address","optional":false}},{"name":"response_destination","type":{"kind":"simple","type":"address","optional":true}},{"name":"forward_ton_amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"forward_payload","type":{"kind":"simple","type":"slice","optional":false,"format":"remainder"}}]},
+  {"name":"TokenNotification","header":1935855772,"fields":[{"name":"query_id","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"from","type":{"kind":"simple","type":"address","optional":false}},{"name":"forward_payload","type":{"kind":"simple","type":"slice","optional":false,"format":"remainder"}}]},
+  {"name":"TokenBurn","header":1499400124,"fields":[{"name":"query_id","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"response_destination","type":{"kind":"simple","type":"address","optional":true}},{"name":"custom_payload","type":{"kind":"simple","type":"cell","optional":true}}]},
+  {"name":"TokenBurnNotification","header":2078119902,"fields":[{"name":"query_id","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"sender","type":{"kind":"simple","type":"address","optional":false}},{"name":"response_destination","type":{"kind":"simple","type":"address","optional":true}}]},
+  {"name":"TokenExcesses","header":3576854235,"fields":[{"name":"query_id","type":{"kind":"simple","type":"uint","optional":false,"format":64}}]},
+  {"name":"TokenUpdateContent","header":2937889386,"fields":[{"name":"content","type":{"kind":"simple","type":"cell","optional":false}}]},
+  {"name":"ProvideWalletAddress","header":745978227,"fields":[{"name":"query_id","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"owner_address","type":{"kind":"simple","type":"address","optional":false}},{"name":"include_address","type":{"kind":"simple","type":"bool","optional":false}}]},
+  {"name":"TakeWalletAddress","header":3513996288,"fields":[{"name":"query_id","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"wallet_address","type":{"kind":"simple","type":"address","optional":false}},{"name":"owner_address","type":{"kind":"simple","type":"slice","optional":false,"format":"remainder"}}]},
+  {"name":"Mint","header":4235234258,"fields":[{"name":"amount","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"receiver","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"SampleJetton$Data","header":null,"fields":[{"name":"total_supply","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"owner","type":{"kind":"simple","type":"address","optional":false}},{"name":"content","type":{"kind":"simple","type":"cell","optional":false}},{"name":"mintable","type":{"kind":"simple","type":"bool","optional":false}},{"name":"max_supply","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}}]},
+  {"name":"MsgSubStake","header":4076839881,"fields":[{"name":"amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"stakeTime","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"minEndTime","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"info","type":{"kind":"simple","type":"slice","optional":false,"format":"remainder"}}]},
+  {"name":"MsgStakeBack","header":1090197672,"fields":[{"name":"amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"fromAddr","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"MsgWithdraw","header":2917250058,"fields":[{"name":"amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"fromAddr","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"MsgSetStart","header":722639466,"fields":[{"name":"bStart","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"startTime","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"endTime","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"jettonWallet","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"MsgSysSet","header":2882795024,"fields":[{"name":"bPause","type":{"kind":"simple","type":"bool","optional":false}},{"name":"bAllowUserWithdraw","type":{"kind":"simple","type":"bool","optional":false}}]},
+  {"name":"MsgGasSet","header":2482711856,"fields":[{"name":"minTonForStorage","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"gasConsumption","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}}]},
+  {"name":"MsgGasSetSub","header":277599663,"fields":[{"name":"addr","type":{"kind":"simple","type":"address","optional":false}},{"name":"minTonForStorage","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"gasConsumption","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}}]},
+  {"name":"StakeData","header":null,"fields":[{"name":"sumNum","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"sumStakeAmount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"lastStakeAmount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"minStakeTime","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"bStart","type":{"kind":"simple","type":"bool","optional":false}},{"name":"startTime","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"endTime","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"bPause","type":{"kind":"simple","type":"bool","optional":false}},{"name":"minTonForStorage","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"gasConsumption","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"jettonWallet","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"MsgStakeAddrWidthdwaw","header":4257631525,"fields":[{"name":"amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"addr","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"MsgStakeAddrDel","header":649170051,"fields":[{"name":"addr","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"MsgSubStakeAddrDel","header":3160517852,"fields":[{"name":"addr","type":{"kind":"simple","type":"address","optional":false}}]},
+  {"name":"StakeJettonContract$Data","header":null,"fields":[{"name":"defId","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"owner","type":{"kind":"simple","type":"address","optional":false}},{"name":"jettonWallet","type":{"kind":"simple","type":"address","optional":true}},{"name":"minTonForStorage","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"gasConsumption","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"sumNum","type":{"kind":"simple","type":"uint","optional":false,"format":64}},{"name":"sumStakeAmount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"lastStakeAmount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"bStart","type":{"kind":"simple","type":"bool","optional":false}},{"name":"startTime","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"endTime","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"bPause","type":{"kind":"simple","type":"bool","optional":false}}]},
+  {"name":"StakeDataAddress","header":null,"fields":[{"name":"stakeAddress","type":{"kind":"simple","type":"address","optional":false}},{"name":"owner","type":{"kind":"simple","type":"address","optional":false}},{"name":"bStake","type":{"kind":"simple","type":"bool","optional":false}},{"name":"minTonForStorage","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"gasConsumption","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}}]},
+  {"name":"StakeRecord","header":null,"fields":[{"name":"amount","type":{"kind":"simple","type":"uint","optional":false,"format":"coins"}},{"name":"stakeTime","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"info","type":{"kind":"simple","type":"slice","optional":false,"format":"remainder"}}]},
+  {"name":"StakeJettonSubContract$Data","header":null,"fields":[{"name":"minTonForStorage","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"gasConsumption","type":{"kind":"simple","type":"int","optional":false,"format":257}},{"name":"owner","type":{"kind":"simple","type":"address","optional":false}},{"name":"master","type":{"kind":"simple","type":"address","optional":false}},{"name":"bStake","type":{"kind":"simple","type":"bool","optional":false}},{"name":"index","type":{"kind":"simple","type":"uint","optional":false,"format":32}},{"name":"stake_record","type":{"kind":"dict","key":"int","value":"StakeRecord","valueFormat":"ref"}}]},
+]
+
+const StakeJettonSubContract_getters: ABIGetter[] = [
+  {"name":"balance","arguments":[],"returnType":{"kind":"simple","type":"int","optional":false,"format":257}},
+  {"name":"getStakeDataAddress","arguments":[],"returnType":{"kind":"dict","key":"int","value":"StakeRecord","valueFormat":"ref"}},
+  {"name":"getStakeDataAddressWhole","arguments":[],"returnType":{"kind":"simple","type":"StakeDataAddress","optional":false}},
+]
+
+export const StakeJettonSubContract_getterMapping: { [key: string]: string } = {
+  'balance': 'getBalance',
+  'getStakeDataAddress': 'getGetStakeDataAddress',
+  'getStakeDataAddressWhole': 'getGetStakeDataAddressWhole',
+}
+
+const StakeJettonSubContract_receivers: ABIReceiver[] = [
+  {"receiver":"internal","message":{"kind":"empty"}},
+  {"receiver":"internal","message":{"kind":"typed","type":"MsgSubStake"}},
+  {"receiver":"internal","message":{"kind":"typed","type":"MsgGasSetSub"}},
+  {"receiver":"internal","message":{"kind":"typed","type":"MsgSubStakeAddrDel"}},
+]
+
+export class StakeJettonSubContract implements Contract {
+  
+  static async init(owner: Address, master: Address) {
+      return await StakeJettonSubContract_init(owner, master);
+  }
+  
+  static async fromInit(owner: Address, master: Address) {
+      const init = await StakeJettonSubContract_init(owner, master);
+      const address = contractAddress(0, init);
+      return new StakeJettonSubContract(address, init);
+  }
+  
+  static fromAddress(address: Address) {
+      return new StakeJettonSubContract(address);
+  }
+  
+  readonly address: Address; 
+  readonly init?: { code: Cell, data: Cell };
+  readonly abi: ContractABI = {
+      types:  StakeJettonSubContract_types,
+      getters: StakeJettonSubContract_getters,
+      receivers: StakeJettonSubContract_receivers,
+      errors: StakeJettonSubContract_errors,
+  };
+  
+  private constructor(address: Address, init?: { code: Cell, data: Cell }) {
+      this.address = address;
+      this.init = init;
+  }
+  
+  async send(provider: ContractProvider, via: Sender, args: { value: bigint, bounce?: boolean| null | undefined }, message: null | MsgSubStake | MsgGasSetSub | MsgSubStakeAddrDel) {
+      
+      let body: Cell | null = null;
+      if (message === null) {
+          body = new Cell();
+      }
+      if (message && typeof message === 'object' && !(message instanceof Slice) && message.$$type === 'MsgSubStake') {
+          body = beginCell().store(storeMsgSubStake(message)).endCell();
+      }
+      if (message && typeof message === 'object' && !(message instanceof Slice) && message.$$type === 'MsgGasSetSub') {
+          body = beginCell().store(storeMsgGasSetSub(message)).endCell();
+      }
+      if (message && typeof message === 'object' && !(message instanceof Slice) && message.$$type === 'MsgSubStakeAddrDel') {
+          body = beginCell().store(storeMsgSubStakeAddrDel(message)).endCell();
+      }
+      if (body === null) { throw new Error('Invalid message type'); }
+      
+      await provider.internal(via, { ...args, body: body });
+      
+  }
+  
+  async getBalance(provider: ContractProvider) {
+      let builder = new TupleBuilder();
+      let source = (await provider.get('balance', builder.build())).stack;
+      let result = source.readBigNumber();
+      return result;
+  }
+  
+  async getGetStakeDataAddress(provider: ContractProvider) {
+      let builder = new TupleBuilder();
+      let source = (await provider.get('getStakeDataAddress', builder.build())).stack;
+      let result = Dictionary.loadDirect(Dictionary.Keys.BigInt(257), dictValueParserStakeRecord(), source.readCellOpt());
+      return result;
+  }
+  
+  async getGetStakeDataAddressWhole(provider: ContractProvider) {
+      let builder = new TupleBuilder();
+      let source = (await provider.get('getStakeDataAddressWhole', builder.build())).stack;
+      const result = loadGetterTupleStakeDataAddress(source);
+      return result;
+  }
+  
+}

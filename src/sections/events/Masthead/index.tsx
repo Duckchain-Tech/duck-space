@@ -105,3 +105,74 @@ function Slider({ className }: SliderProps) {
     { image: 'https://static.duckchain.io/duck/24.jpg', name: 'Nicegram' },
   ]
 
+  const STYLES = {
+    [-2]: 'z-[1] opacity-60 scale-[0.7348485] -translate-x-[75.757576%]',
+    [-1]: 'z-[2] scale-[0.8636364] -translate-x-[37.878788%]',
+    0: 'z-[3]',
+    1: 'z-[2] scale-[0.8636364] translate-x-[37.878788%]',
+    2: 'z-[1] opacity-60 scale-[0.7348485] translate-x-[75.757576%]',
+  }
+  const LOCATION = Object.keys(STYLES).map((loc) =>
+    parseInt(loc),
+  ) as unknown as (keyof typeof STYLES)[]
+
+  const currentRef = useRef(0)
+  const [current, setCurrent] = useState(0)
+  const onJump = (index: number) => {
+    stop()
+    currentRef.current = index
+    setCurrent(index)
+    loop()
+  }
+
+  const onPrev = () => {
+    onJump((currentRef.current - 1 + LIST.length) % LIST.length)
+  }
+  const onNext = () => {
+    onJump((currentRef.current + 1) % LIST.length)
+  }
+
+  const loopTimeoutRef = useRef<NodeJS.Timeout>()
+  const stop = () => {
+    clearTimeout(loopTimeoutRef.current)
+  }
+  const loop = () => {
+    stop()
+    loopTimeoutRef.current = setTimeout(() => {
+      onNext()
+    }, 3000)
+  }
+
+  useEffect(
+    () => {
+      loop()
+
+      return () => {
+        stop()
+      }
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  )
+
+  return (
+    <div
+      className={twMerge(
+        'flex h-[220px] items-center md:h-auto md:px-5',
+        className,
+      )}
+    >
+      <SvgArrowLeft
+        className="relative z-10 w-[16px] cursor-pointer md:w-[28px]"
+        onClick={onPrev}
+      />
+      <div className="relative mx-5 flex-1 pointer-events-none">
+        {LIST.map((card, index) => {
+          let style = 'opacity-0 scale-0'
+          const loc = LOCATION.find(
+            (loc) => index === (current + loc + LIST.length) % LIST.length,
+          )
+          if (typeof loc !== 'undefined') {
+            style = STYLES[loc]
+          }
+
