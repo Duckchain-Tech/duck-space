@@ -1,0 +1,49 @@
+.animate-duck {
+  offset-path: path('M 0 0 C 30 30 22 -20 0 0 Z');
+  offset-rotate: 0deg;
+  offset-anchor: 0 0;
+  animation: animate-duck 4.5s linear infinite;
+}
+
+@keyframes animate-duck {
+  100% {
+    offset-distance: 100%;
+    transform: translateZ(0);
+  }
+}
+
+@keyframes scroll-loop-left {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-loop-right {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+.animate-scroll-loop-left {
+  animation: scroll-loop-left 30s linear infinite;
+}
+
+.animate-scroll-loop-right {
+  animation: scroll-loop-right 30s linear infinite;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
