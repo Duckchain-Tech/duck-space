@@ -149,3 +149,90 @@ function TradeItem({ step }: { step: number }) {
         </div>
       )}
 
+      <div className="mb-3 h-px w-full bg-white/40 md:mb-6"></div>
+      <TypingText
+        className="mb-3 text-xl font-bold text-white md:mb-4 md:text-2xl"
+        text="DEX"
+      />
+      <div className="mb-3 grid grid-cols-3 gap-4 md:mb-4">
+        {step == 1 ? (
+          <div
+            className="group flex h-[48px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#404A63] transition-all duration-300 hover:bg-[#68728B] hover:shadow-[0px_-2px_0px_0px_#FFFFFF66] md:h-[60px]"
+            onClick={() =>
+              window.open(
+                'https://app.ston.fi/swap?ft=TON&tt=EQDWXjnVWheFemaAaFn-Cp4nDehvGllrXOZ8wqHm8sDEwn_c',
+                '_blank',
+              )
+            }
+          >
+            <SvgDex1 className="scale-[0.7] transition-all duration-300 group-hover:scale-[0.8] md:scale-[1] md:group-hover:scale-110" />
+          </div>
+        ) : (
+          <>
+            <div
+              className="group flex h-[48px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#404A63] transition-all duration-300 hover:bg-[#68728B] hover:shadow-[0px_-2px_0px_0px_#FFFFFF66] md:h-[60px]"
+              onClick={() =>
+                window.open('https://app.camelot.exchange/', '_blank')
+              }
+            >
+              <SvgDex2 className="scale-[0.7] transition-all duration-300 group-hover:scale-[0.8] md:scale-[1] md:group-hover:scale-110" />
+            </div>
+            <div
+              className="group flex h-[48px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#404A63] transition-all duration-300 hover:bg-[#68728B] hover:shadow-[0px_-2px_0px_0px_#FFFFFF66] md:h-[60px]"
+              onClick={() =>
+                window.open('https://duckswap.xyz/trade/swap', '_blank')
+              }
+            >
+              <SvgDex3 className="scale-[0.7] transition-all duration-300 group-hover:scale-[0.8] md:scale-[1] md:group-hover:scale-110" />
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+export default function Trade() {
+  return (
+    <div className="relative z-30 mt-6 flex scroll-mt-24 flex-col items-center justify-center pt-6 text-white">
+      <ZoomInCard className="mb-8 flex flex-col items-center justify-center gap-4 md:mb-16">
+        <TypingText
+          text="How to Get $DUCK"
+          speed={80}
+          className={twMerge(
+            'text-center text-[1.5rem] font-bold leading-none text-white',
+            'md:text-[60px]',
+            'xl:text-[70px]',
+            '2xl:text-[80px]',
+            '3xl:text-[100px]',
+          )}
+        />
+        <TypingText
+          text="Choose your preferred way to acquire $DUCK on either"
+          speed={50}
+          className={twMerge(
+            'text-sm font-semibold leading-none text-white/60',
+            'md:text-[1rem]',
+            'xl:text-[1.5rem]',
+            '2xl:text-[1.8rem]',
+            '3xl:text-[2rem]',
+          )}
+        />
+        <TypingText
+          text="TON Or DuckChain."
+          speed={50}
+          className={twMerge(
+            'text-sm font-semibold leading-none text-white/60',
+            'md:text-[1rem]',
+            'xl:text-[1.5rem]',
+            '2xl:text-[1.8rem]',
+            '3xl:text-[2rem]',
+          )}
+        />
+      </ZoomInCard>
+      <ZoomInCard className="mb-20 grid w-[92%] grid-cols-1 gap-10 md:mb-[180px] lg:grid-cols-2 xl:w-full xl:max-w-[1300px]">
+        <TradeItem step={1} />
+        <TradeItem step={2} />
+      </ZoomInCard>
+    </div>
+  )
+}

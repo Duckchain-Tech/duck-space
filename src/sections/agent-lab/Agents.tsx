@@ -54,3 +54,60 @@ export default function Agents() {
               className="mb-2 text-base font-bold leading-tight md:text-xl xl:text-2xl"
               text="Social-Finance Convergence"
             />
+            <TypingText
+              className="text-sm font-semibold leading-tight text-[#A1A1AA] xl:text-base"
+              text="Chat, pay, and build—all natively on Telegram. A natural playground for agents."
+            />
+          </div>
+        </ZoomInCard>
+        <ZoomInCard
+          className="cursor-pointer rounded-[24px] transition-all duration-300 hover:bg-[#FFFFFF26] xl:rounded-[24px]"
+          delay={200}
+        >
+          <Image
+            src={ImgAgents2}
+            alt=""
+            className="-mt-px mb-2 w-full rounded-[24px] xl:mb-6"
+          />
+          <div className="px-3 pb-4 xl:pb-6">
+            <TypingText
+              className="mb-2 text-base font-bold leading-tight md:text-xl xl:text-2xl"
+              text="24/7 Data Stream"
+            />
+            <TypingText
+              className="text-sm font-semibold leading-tight text-[#A1A1AA] xl:text-base"
+              text="Every message, click and payment becomes fresh training data, letting agents adapt and evolve on the fly."
+            />
+          </div>
+        </ZoomInCard>
+        <ZoomInCard
+          className="cursor-pointer rounded-[24px] transition-all duration-300 hover:bg-[#FFFFFF26] xl:rounded-[24px]"
+          delay={300}
+        >
+          <Image
+            src={ImgAgents3}
+            alt=""
+            className="-mt-px mb-2 w-full rounded-[24px] xl:mb-6"
+          />
+          <div className="px-3 pb-4 xl:pb-6">
+            <TypingText
+              className="mb-2 text-base font-bold leading-tight md:text-xl xl:text-2xl"
+              text="Massive User Pool"
+            />
+            <TypingText
+              className="text-sm font-semibold leading-tight text-[#A1A1AA] xl:text-base"
+              text="Billions of users to interact with, learn from, and serve. Agents evolve through use."
+            />
+          </div>
+        </ZoomInCard>
+      </div>
+      <ZoomInCard
+        className="mb-10 flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-white bg-none px-4 py-2 text-sm transition-all duration-300 hover:bg-[#FFFFFF1F] md:mb-[140px] md:px-6 md:py-[14px] md:text-base"
+        onClick={() => window.open('https://diary.duckchain.io/', '_blank')}
+      >
+        <p className="leading-none">Learn how it works</p>
+        <SvgPoint />
+      </ZoomInCard>
+    </div>
+  )
+}

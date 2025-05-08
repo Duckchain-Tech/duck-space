@@ -85,3 +85,90 @@ export default function Masthead() {
           className={twMerge(
             'absolute right-[-19.502%] top-[41.153%] w-[71.162%]',
             'animate-planet-2',
+          )}
+          style={
+            rate11 <= 0
+              ? {
+                  top: `${41.153 - rate1 * 2 * 50}%`,
+                }
+              : {
+                  opacity: 1 - rate11,
+                  top: `${41.153 - (1 - rate11) * 50}%`,
+                  right: `${-19.502 + Math.sin(rate11 * Math.PI * 0.8) * 19.502}%`,
+                }
+          }
+        />
+        <SvgDuck
+          className={twMerge(
+            'absolute right-[26.141%] top-[40.521%] w-[12.932%]',
+            'animate-duck',
+          )}
+          style={{
+            opacity: 1 - rate1 * 2.5,
+            top: `${40.521 - rate1 * 2.5 * 30}%`,
+          }}
+        />
+        <div
+          className={twMerge(
+            'absolute left-0 top-[100%] max-w-[670px] p-4 text-white md:left-[6.944%] md:top-[19.352%] md:p-0 2xl:left-0',
+          )}
+          style={{
+            opacity,
+            transform: `translate(0, ${-35 * rate1}%) translateZ(0)`,
+          }}
+        >
+          <h1 className="text-[36px] leading-none [text-shadow:0_4px_#000] md:text-[92px]">
+            The Telegram AI Chain
+          </h1>
+          <div className="my-8 text-[12px] leading-relaxed md:text-[16px]">
+            Leveraging AI to empower Telegram users to explore the crypto
+            ecosystem, enabling cutting-edge AI-driven crypto innovations within
+            the Telegram platform.
+          </div>
+          <div>
+            <Button
+              className={twMerge(
+                'h-12 rounded-xl px-3 text-[16px] text-black shadow-[3px_3px_0_0_rgba(0,0,0,.3)] transition-all duration-300',
+                'bg-[#FFDA00] hover:bg-[rgba(255,218,0,0.9)] hover:opacity-100',
+                'mr-4 align-middle',
+              )}
+              onClick={() => {
+                window.open('https://t.me/DuckChainAnn', '_blank')
+              }}
+            >
+              <SvgStar className="mr-1 w-[18px]" />
+              <span>Telegram Portal</span>
+            </Button>
+            {/* <Button
+              className={twMerge(
+                'h-12 rounded-xl px-6 text-[16px] text-white shadow-[3px_3px_0_0_rgba(0,0,0,.3)]',
+                'bg-[#000] hover:bg-[rgba(0,0,0,0.7)] hover:opacity-100',
+                'mr-4 align-middle',
+              )}
+              onClick={onGetDuck}
+            >
+              <SvgAirdrop className="mr-1 w-6" />
+              <span>Airdrop</span>
+            </Button> */}
+            <Button
+              className={twMerge(
+                'h-12 rounded-xl px-6 text-[16px] text-white shadow-[3px_3px_0_0_rgba(0,0,0,.3)] transition-all duration-300',
+                'bg-[#000] hover:bg-[rgba(0,0,0,0.7)] hover:opacity-100',
+                'align-middle',
+              )}
+              onClick={() => {
+                window.open(
+                  'https://t.me/DuckChain_bot/quack?startapp=mainnet',
+                  '_blank',
+                )
+              }}
+            >
+              <SvgJoin className="mr-1 w-6" />
+              <span>Join</span>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

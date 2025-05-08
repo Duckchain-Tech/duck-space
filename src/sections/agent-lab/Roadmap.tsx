@@ -111,3 +111,60 @@ export default function Roadmap() {
       active: 2,
     },
     {
+      stageLabel: 'Stage 4: Autonomy',
+      title: 'Autonomy Through On-Chain DAO',
+      description:
+        'Agents evolve with dynamic avatars and DAO-driven upgrades. Growth is encoded: agents vote, earn, and adapt directly on-chain.',
+      icon: ImgRoadmap4,
+      active: 3,
+    },
+  ]
+  return (
+    <div
+      className="relative z-30 mb-8 flex w-full flex-col items-center justify-center overflow-hidden bg-contain bg-[right_top] bg-no-repeat px-6 text-white md:mt-0 md:px-[40px] lg:min-h-[100dvh] xl:px-[120px] 2xl:px-[200px]"
+      style={{ backgroundImage: `url(${ImgBg.src})` }}
+    >
+      <ZoomInCard className="mb-7 mt-10 flex flex-col items-center justify-center gap-4 md:mb-12 lg:mt-0">
+        <TypingText
+          text="Agent Evolution Roadmap"
+          speed={80}
+          className={twMerge(
+            'text-center font-[BakbakOne] text-[1.5rem] leading-none text-white',
+            'md:text-[48px]',
+            'xl:text-[48px]',
+            '2xl:text-[48px]',
+            '3xl:text-[48px]',
+          )}
+        />
+        <TypingText
+          text="The infrastructure path to autonomous, on-chain AI beings."
+          speed={50}
+          className={twMerge(
+            'w-[70%] text-center font-[EXO2] text-sm font-semibold leading-none text-white/60 md:w-full',
+            'md:text-lg',
+            'xl:text-lg',
+            '2xl:text-lg',
+            '3xl:text-lg',
+          )}
+        />
+      </ZoomInCard>
+
+      <div
+        className="flex w-full flex-col gap-3 md:gap-1"
+        onMouseLeave={() => setActiveIndex(0)}
+      >
+        {items.map((item, index) => {
+          return (
+            <RoadmapItem
+              key={index}
+              data={item}
+              index={index}
+              activeIndex={activeIndex}
+              setActiveIndex={() => setActiveIndex(index)}
+            />
+          )
+        })}
+      </div>
+    </div>
+  )
+}
