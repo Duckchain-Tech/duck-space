@@ -246,3 +246,150 @@ function StakeReceive() {
   const { receiveAddress, setReceiveAddress, setInputError, inputError } =
     useStake()
 
+  const checkAddress = (address: string) => {
+    if (!address) return setInputError('')
+    if (isAddress(address)) {
+      setInputError('')
+    } else {
+      setInputError('Invalid Address')
+    }
+  }
+  return (
+    <div className="mb-6">
+      <div className="mb-2 flex items-end justify-between text-2xl font-bold">
+        To:{' '}
+        <span className="text-xs font-normal text-[#EC5A5A] md:text-sm">
+          {inputError}
+        </span>
+      </div>
+      <input
+        placeholder="Please enter DuckChain address"
+        className={twMerge(
+          'mb-2 w-full rounded-lg bg-[#222222] px-4 py-2 text-sm text-white outline-none placeholder:text-white/40 focus:border focus:border-yellow',
+          receiveAddress && 'border border-[#52C41A]',
+          inputError && 'border border-[#EC5A5A]',
+        )}
+        value={receiveAddress}
+        onBlurCapture={(e: any) => checkAddress(e.target.value)}
+        onChange={(e: any) => {
+          setInputError('')
+          setReceiveAddress(e.target.value)
+        }}
+      />
+      <div className="flex items-center justify-between">
+        <span
+          className="cursor-pointer text-sm text-yellow underline"
+          onClick={() => setReceiveAddress(address ?? '')}
+        >
+          {address && 'Use Connected Duckchain Address'}
+        </span>
+        <Icon
+          icon={ImgEdit}
+          label="Reset"
+          iconClass="w-[14px]"
+          className="cursor-pointer flex-row-reverse text-sm opacity-60"
+          onClick={() => setReceiveAddress('')}
+        />
+      </div>
+    </div>
+  )
+}
+function StakeMain() {
+  const { chain } = useStake()
+
+  return (
+    <div className="w-full rounded-xl bg-[#0D0C00] p-4 md:w-[630px] md:p-6">
+      <StakeTab />
+      <StakeInput />
+      <StakeApr />
+      {chain === 'ton' && <StakeReceive />}
+      <StakeButton />
+    </div>
+  )
+}
+function StakeDialog({
+  open,
+  onClose,
+}: {
+  open: boolean
+  onClose: () => void
+}) {
+  const { chain, stakeNum, receiveAddress, apr, allowanceNum } = useStake()
+
+  const stakeTon = useStaking()
+
+  const { stake, approve } = useContract()
+
+  const isTon = chain === 'ton'
+  const { address } = useAppKitAccount()
+
+  const stakeDuck = async () => {
+    if (isTon) {
+      await stakeTon()
+    } else {
+      if (allowanceNum < Number(stakeNum)) {
+        await approve(Number(stakeNum))
+        await stake(apr, Number(stakeNum))
+      } else {
+        await stake(apr, Number(stakeNum))
+      }
+    }
+  }
+  return (
+    <SubmitDialog open={open} onClose={onClose} className="border-noneƒ">
+      <div className="p-6 text-sm font-bold md:p-10 md:text-lg">
+        <h2 className="mb-6 text-center text-lg font-bold md:text-2xl">
+          Confirm Staking Details
+        </h2>
+        <div className="mb-4 flex items-center justify-between">
+          <span>$DUCK Amount</span>
+          <Icon
+            icon={ImgDuckToken}
+            label={formatNumber(Number(stakeNum))}
+            iconClass="w-4"
+            className="text-yellow"
+          />
+        </div>
+        <div className="mb-4 flex items-center justify-between">
+          <span>Duration</span>
+          <span>{AprList[apr].label}</span>
+        </div>
+        <div className="mb-4 flex items-center justify-between">
+          <span>Esti. APY</span>
+          <span>{AprList[apr].apr}</span>
+        </div>
+        <div className="mb-6">
+          <p className="mb-1">DuckChain Address:</p>
+          <p className="text-xs font-normal text-white/60 md:text-sm">
+            {isTon ? receiveAddress : address}
+          </p>
+        </div>
+        <Button
+          className="h-10 w-full rounded-xl bg-yellow font-bold text-black md:h-14"
+          onClick={() => stakeDuck()}
+        >
+          Confirm
+        </Button>
+      </div>
+    </SubmitDialog>
+  )
+}
+
+export default function StakeContent() {
+  return (
+    <section className="relative mb-8 flex w-full flex-col items-center pt-20 text-white md:pt-24 md:text-left">
+      <h2 className="text-center font-[EXO2] text-2xl font-bold md:mb-6 md:text-3xl md:leading-[3rem]">
+        Stake $DUCK & Earn
+      </h2>
+      <StakeMain />
+      <Image
+        src={ImgPartner}
+        alt=""
+        className="cursor-pointer p-4 md:mt-4 md:w-[630px] md:p-0"
+        onClick={() =>
+          window.open('https://dapp.hashpowerx.com/duck?from=website', '_blank')
+        }
+      />
+    </section>
+  )
+}
