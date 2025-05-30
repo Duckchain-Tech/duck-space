@@ -60,3 +60,65 @@ export default function Airship() {
         />
         <SvgBird1
           className={twMerge(
+            'absolute left-[24%] top-[3%] w-[4.722%]',
+            'animate-fly-1 opacity-0',
+          )}
+          style={{
+            opacity: rate6 <= 0 ? rate5 * 3 : 1 - rate6,
+            left: `${100 - rate5 * 140}%`,
+          }}
+        />
+        <SvgBird1
+          className={twMerge(
+            'absolute left-[90%] top-[36%] w-[4.722%]',
+            'animate-fly-3 opacity-0',
+          )}
+          style={{
+            opacity: rate6 <= 0 ? rate5 * 3 : 1 - rate6,
+            left: `${200 - rate5 * 205}%`,
+          }}
+        />
+        <SvgBird2
+          className={twMerge(
+            'absolute left-[11%] top-[73%] w-[12.014%]',
+            'animate-fly-2 opacity-0',
+          )}
+          style={{
+            opacity: rate6 <= 0 ? rate5 * 3 : 1 - rate6,
+            left: `${88 - rate5 * 140}%`,
+          }}
+        />
+        <SvgBird2
+          className={twMerge(
+            'absolute left-[65%] top-[13%] w-[3.681%]',
+            'animate-fly-1 opacity-0',
+          )}
+          style={{
+            opacity: rate6 <= 0 ? rate5 * 3 : 1 - rate6,
+            left: `${142 - rate5 * 170}%`,
+          }}
+        />
+        <SvgBird2
+          className={twMerge(
+            'absolute left-[80%] top-[60%] w-[12.014%]',
+            'animate-fly-3 opacity-0',
+          )}
+          style={{
+            opacity: rate6 <= 0 ? rate5 * 3 : 1 - rate6,
+            left: `${185 - rate5 * 205}%`,
+          }}
+        />
+        <SvgBird3
+          className={twMerge(
+            'absolute left-[80%] top-[16%] w-[7.431%]',
+            'animate-fly-2 opacity-0',
+          )}
+          style={{
+            opacity: rate6 <= 0 ? rate5 * 3 : 1 - rate6,
+            left: `${155 - rate5 * 175}%`,
+          }}
+        />
+      </div>
+    </section>
+  )
+}

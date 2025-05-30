@@ -176,3 +176,108 @@ function Slider({ className }: SliderProps) {
             style = STYLES[loc]
           }
 
+          return (
+            <div
+              key={index}
+              className={twMerge(
+                'absolute left-1/2 top-1/2',
+                'w-[47%] md:w-[44.04%]',
+                'origin-top-left transition-all duration-500',
+                style,
+              )}
+            >
+              <div
+                className={twMerge(
+                  'rounded-lg border border-white border-opacity-10 bg-[#222] p-2 md:rounded-[14px] md:p-4',
+                  'w-full -translate-x-1/2 -translate-y-1/2',
+                )}
+              >
+                <div className="relative w-full pt-[100%]">
+                  <img
+                    className="absolute left-0 top-0 h-full w-full rounded-lg md:rounded-2xl"
+                    src={card.image}
+                    alt=""
+                  />
+                </div>
+                <div className="mb-1 mt-2 line-clamp-1 text-center text-xs font-bold text-white md:my-4 md:text-2xl">
+                  {card.name}
+                </div>
+              </div>
+            </div>
+          )
+        })}
+      </div>
+      <SvgArrowLeft
+        className="relative z-10 w-[16px] rotate-180 cursor-pointer md:w-[28px]"
+        onClick={onNext}
+      />
+    </div>
+  )
+}
+
+interface ListProps {
+  className?: string
+}
+
+function List({ className }: ListProps) {
+  const LIST = [
+    {
+      icon: <SvgIcon1 />,
+      title: 'Event Overview',
+      desc: (
+        <>
+          Participate in the event to
+          <span className="mx-[0.2em] font-bold text-white">
+            earn mint chances and obtain unique Duck NFTs.
+          </span>
+        </>
+      ),
+    },
+    {
+      icon: <SvgIcon2 />,
+      title: 'How to Earn Mint Chances',
+      desc: (
+        <>
+          You can earn mint chances through
+          <span className="mx-[0.2em] font-bold text-white">
+            depositing Star, inviting friends, or joining specific activities.
+          </span>
+          Early settlers will enjoy extra perks!
+        </>
+      ),
+    },
+    {
+      icon: <SvgIcon3 />,
+      title: 'Partner Rewards',
+      desc: (
+        <>
+          New users via partner links may
+          <span className="mx-[0.2em] font-bold text-white">
+            receive rewards.
+          </span>
+          Participants in previous Particle and Nubit events will get NFT
+          airdrops soon after the testnet event launch.
+        </>
+      ),
+    },
+  ]
+
+  return (
+    <div className={className}>
+      {LIST.map((item, index) => (
+        <div
+          key={index}
+          className="my-8 rounded-2xl bg-gradient-to-b from-[rgba(34,34,34,0.4)] to-[rgba(34,34,34,1)] pb-5 pl-6 pr-4"
+        >
+          <div className="inline-flex h-8 -translate-x-4 -translate-y-1/2 items-center gap-2 rounded-2xl bg-[#343434] px-4 font-semibold text-yellow">
+            {item.icon}
+            {item.title}
+          </div>
+          <div className="text-[14px] text-white text-opacity-60">
+            {item.desc}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
