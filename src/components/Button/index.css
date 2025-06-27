@@ -1,0 +1,18 @@
+.m-btn {
+  @apply inline-flex items-center justify-center;
+  @apply box-border h-9 rounded-lg px-2 shadow-none outline-none;
+  @apply cursor-pointer text-base;
+  @apply transition-all hover:opacity-90;
+}
+.m-btn-fill {
+  @apply bg-primary text-white;
+  &.disabled {
+    @apply bg-[#afafaf] bg-none;
+  }
+}
+.m-btn-outline {
+  @apply border border-primary text-primary hover:opacity-75;
+  &.disabled {
+    @apply border-[#afafaf] text-[#afafaf];
+  }
+}
