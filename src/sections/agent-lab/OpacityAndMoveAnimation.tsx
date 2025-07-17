@@ -67,3 +67,48 @@ export default function OpacityAndMoveAnimation({
   const observerRef = useRef(false);
   const domRef = useRef<HTMLDivElement>(null);
 
+  useLayoutEffect(() => {
+    const current = domRef.current;
+    if (!current || observerRef.current) return;
+
+    observerRef.current = true;
+
+    const rect = current.getBoundingClientRect();
+    const winH = window.innerHeight;
+    const winW = window.innerWidth;
+
+    const isIntersecting =
+      rect.top <= winH && rect.bottom >= 0 && rect.left <= winW && rect.right >= 0;
+
+    if (isIntersecting) {
+      setIsVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(current);
+        }
+      });
+    });
+
+    observer.observe(current);
+
+    return () => {
+      observerRef.current = false;
+      observer.unobserve(current);
+    };
+  }, []);
+
+  return (
+    <div
+      className={twMerge(opacityAndMoveStyle({ start, isVisible, direction }), className)}
+      style={{ animationDelay: `${delay}ms` }}
+      ref={domRef}
+    >
+      {children}
+    </div>
+  );
+}
