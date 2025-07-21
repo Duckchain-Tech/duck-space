@@ -80,3 +80,80 @@ export function useStaking() {
       }
       const tonClient = await getClient()
 
+      const owner = Address.parse(tonAddress)
+      const jettonAddress = Address.parse(Jetton_CONTRACT)
+      const jettonContract = SampleJetton.fromAddress(jettonAddress)
+      const jetton = tonClient.open(jettonContract)
+
+      const walletAddress = await jetton.getGetWalletAddress(owner)
+      const senderWallet = tonClient.open(
+        JettonDefaultWallet.fromAddress(walletAddress),
+      )
+
+      const stakeAddress = Address.parse(STAKE_CONTRACT)
+      const stakeContract = StakeJettonContract.fromAddress(stakeAddress)
+
+      await senderWallet.send(
+        connect.sender,
+        { value: toNano('0.5') },
+        {
+          $$type: 'TokenTransfer',
+          query_id: BigInt(0),
+          amount: toNano(stakeNum),
+          sender: stakeContract.address,
+          response_destination: owner,
+          custom_payload: null,
+          forward_ton_amount: toNano('0.2'),
+          // @ts-ignore
+          forward_payload: beginCell()
+            .storeStringTail([code, apr, 2].join(','))
+            .endCell(),
+        },
+      )
+    } catch (error: any) {
+      console.log(error)
+    }
+  }
+}
+
+export function useTon() {
+  const { setDuckBalanceOf } = useStake()
+  const getJettonBalance = async (
+    userAddress: string,
+    // jettonMinterAddress: string,
+  ) => {
+    try {
+      const endpoint = await getHttpEndpoint() // get the decentralized RPC endpoint
+      const tonweb = new TonWeb(new TonWeb.HttpProvider(endpoint))
+      const { JettonWallet, JettonMinter } = TonWeb.token.jetton
+
+      const walletAddress = new tonweb.Address(userAddress)
+
+      // let balance = await tonweb.getBalance(walletAddress);
+
+      // @ts-ignore
+      const jettonMinter = new JettonMinter(tonweb.provider, {
+        address: Jetton_CONTRACT,
+      })
+      const jetonWalletAddress =
+        await jettonMinter.getJettonWalletAddress(walletAddress)
+
+      const senderJettonWallet = new JettonWallet(tonweb.provider, {
+        address: jetonWalletAddress,
+      })
+
+      let duckBalance = (await senderJettonWallet.getData()).balance
+
+      const duckBalance1 = new BN(duckBalance).div(new BN('1000000000'))
+
+      if (duckBalance1) {
+        setDuckBalanceOf(duckBalance1.toString() ?? 0)
+      }
+    } catch (error) {
+      setDuckBalanceOf(0)
+      console.log(error)
+      // throw error
+    }
+  }
+  return { getJettonBalance }
+}
