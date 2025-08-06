@@ -34,3 +34,25 @@ export default function EvmButton() {
               <SvgCopy className="cursor-pointer select-none" />
             </Clipboard>
 
+            <SvgLoginOut
+              className="cursor-pointer select-none"
+              onClick={() => disconnect()}
+            />
+          </div>
+        </div>
+      ) : (
+        <Button
+          className={twMerge('h-10 w-full rounded-xl bg-white text-black')}
+          onClick={address ? () => disconnect() : () => open()}
+        >
+          <Icon
+            icon={ImgDuckChain}
+            label="Connect EVM Wallet"
+            iconClass="w-5"
+            className="text-xs font-bold"
+          />
+        </Button>
+      )}
+    </div>
+  )
+}

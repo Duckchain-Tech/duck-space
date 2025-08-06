@@ -43,3 +43,31 @@ const PARTNERS = [
   ImgLogo17,
   ImgLogo18,
 ]
+
+export default function Partners() {
+  return (
+    <section className="mb-14 mt-12">
+      <div className="m-container flex justify-between">
+        <SvgStar3 className="ml-[7%]" />
+        <h1 className="mb-10 flex items-center gap-2">
+          <SvgStar1 />
+          <span className="text-[32px] font-bold uppercase [text-shadow:0_0.1em_#FFDA00]">
+            Partners
+          </span>
+          <SvgStar2 />
+        </h1>
+        <SvgStar4 className="ml-[11%] mr-[4%] mt-2" />
+      </div>
+      <div className="m-container flex flex-wrap justify-between rounded-[40px] bg-white bg-opacity-60 py-5">
+        {PARTNERS.map((image, index) => (
+          <Image
+            key={index}
+            className="my-3 w-[140px] md:my-5 md:w-[180px]"
+            src={image}
+            alt=""
+          />
+        ))}
+      </div>
+    </section>
+  )
+}
