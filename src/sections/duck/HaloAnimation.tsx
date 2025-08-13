@@ -82,3 +82,37 @@ const FrameSequencePlayer: React.FC<FrameSequencePlayerProps> = ({
       }
     })
 
+    intervalRef.current = setInterval(() => {
+      setFrameIndex((prev) => {
+        const next = prev + 1
+        if (next >= frames.length - 1) {
+          if (loop) return 0
+          clearInterval(intervalRef.current!)
+          onEnd?.()
+          return prev
+        }
+        return next
+      })
+    }, 1000 / fps)
+
+    return () => {
+      clearInterval(intervalRef.current!)
+    }
+  }, [isPlaying, isReady, isDelayed, frames, fps, loop, onEnd])
+
+  if (!isReady || !isDelayed) return null
+
+  return (
+    <img
+      src={frames[frameIndex]}
+      alt=""
+      className={twMerge(
+        'pointer-events-none mb-0.5 w-[174px] select-none',
+        className,
+      )}
+      style={style}
+    />
+  )
+}
+
+export default FrameSequencePlayer
