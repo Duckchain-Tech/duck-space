@@ -25,3 +25,35 @@ const LayDynmic = dynamic(() => import('@/sections/layout'), {
 // @ts-ignore
 import favicon from './favicon.svg?url'
 
+const inter = Inter({ subsets: ['latin'] })
+
+export const metadata: Metadata = {
+  title: 'DuckChain',
+  description: 'DuckChain',
+  icons: [favicon.src],
+}
+
+export const viewport: Viewport = {
+  initialScale: 1,
+  width: 'device-width',
+}
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en">
+      <body className={twMerge(inter.className)}>
+        <LayDynmic>
+          <TonContextProvider>
+            <I18nContextProvider>
+              <AppKit>{children}</AppKit>
+            </I18nContextProvider>
+          </TonContextProvider>
+        </LayDynmic>
+      </body>
+    </html>
+  )
+}
