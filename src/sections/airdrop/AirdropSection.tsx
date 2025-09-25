@@ -320,3 +320,292 @@ function AirdropStepSecond() {
     </div>
   )
 }
+function AirdropDetail() {
+  const { addressEvm, currentStep, setCurrentStep } = useEvm()
+
+  return (
+    <div className="relative flex w-full flex-col items-center rounded-xl border border-white/10 bg-[#0D0C00] p-4 md:mx-0 md:w-[25.5rem] md:p-6">
+      {currentStep === 2 && (
+        <Image
+          src={ImgBack}
+          alt=""
+          className="absolute left-4 top-4 w-6 cursor-pointer select-none"
+          onClick={() => setCurrentStep(1)}
+        />
+      )}
+      <div className="flex w-full items-center justify-center">
+        {currentStep === 2 && (
+          <p className="mb-4 text-center text-sm font-medium text-white/60">
+            Total $DUCK Claimable
+          </p>
+        )}
+      </div>
+      <AirdroplUnConnect />
+      {/* {!addressEvm ? (
+        <AirdroplUnConnect />
+      ) : currentStep === 1 ? (
+        <AirdropStepOne />
+      ) : (
+        <AirdropStepSecond />
+      )} */}
+    </div>
+  )
+}
+function AirdropBoostSubmit() {
+  const [step, setStep] = useState<number>(1)
+  const [boostNum, setBoostNum] = useState<number>(0)
+
+  const { addressEvm, setIsSubmit, setCurrentStep, airdropDetail } = useEvm()
+
+  // const { sign } = useSign()
+  const { trigger: stake } = useAirdroBoost()
+  const { trigger } = useAirdropDetail()
+
+  const close = () => {
+    if (step === 1) {
+      setIsSubmit(false)
+    } else {
+      setCurrentStep(1)
+      setIsSubmit(false)
+    }
+  }
+  const boost = async () => {
+    setBoostNum(airdropDetail.unclaimed.claimable * 1.35)
+    // const signature = await sign()
+    const signature = ''
+    if (signature) {
+      const res = await stake({ address: addressEvm, signature })
+      if (res) {
+        await trigger({ address: addressEvm })
+        setStep(2)
+      }
+    }
+  }
+  return (
+    <div className="flex w-[17.25rem] flex-col gap-4 text-white">
+      <h2 className="text-center text-xl font-bold">
+        {step === 1 ? 'Confirm Boost' : 'Boost Confirmed!'}
+      </h2>
+      <div className="flex items-center justify-center gap-3">
+        <Image src={ImgCoinLess} alt="" className="w-[7.125rem] select-none" />
+        <SvgArrow />
+        <Image src={ImgCoinMore} alt="" className="w-[7.125rem] select-none" />
+      </div>
+      {step === 1 ? (
+        <p className="text-center text-xs font-bold leading-[1.125rem]">
+          You&apos;ll receive an <span className="text-yellow">35% bonus</span>,
+          increasing your airdrop to{' '}
+          <span className="text-yellow">
+            {formatNumber(airdropDetail.unclaimed.claimable * 1.35)} $DUCK
+          </span>
+          . The boosted amount
+          <br />
+          will be available to claim on{' '}
+          <span className="text-yellow">5th Feb</span>.
+        </p>
+      ) : (
+        <p className="text-center text-xs font-bold leading-[1.125rem]">
+          <span className="text-yellow">{formatNumber(boostNum)} $DUCK</span>{' '}
+          (+35% Boosted) will be available to claim on{' '}
+          <span className="text-yellow">5th Feb</span>.
+        </p>
+      )}
+
+      {step === 1 && (
+        <Button
+          className="h-[2.625rem] flex-grow rounded-xl bg-yellow text-sm font-semibold text-black"
+          onClick={() => boost()}
+        >
+          Confirm
+        </Button>
+      )}
+      <Button
+        className={twMerge(
+          'h-[2.625rem] flex-grow rounded-xl text-sm font-semibold',
+          step === 1 ? 'bg-[#3D3D3D] text-white' : 'bg-yellow text-black',
+        )}
+        onClick={() => close()}
+      >
+        Close
+      </Button>
+    </div>
+  )
+}
+function AirdropClainSubmit() {
+  const [claimNum, setClaimNum] = useState<number>(0)
+  const [step, setStep] = useState<number>(1)
+
+  const { setIsSubmit, setCurrentStep, tonAddress, airdropDetail, addressEvm } =
+    useEvm()
+
+  const { trigger: claim } = useAirdroClaim()
+  // const { sign } = useSign()
+  const { trigger } = useAirdropDetail()
+
+  const close = () => {
+    if (step === 1) {
+      setIsSubmit(false)
+    } else {
+      setCurrentStep(1)
+      setIsSubmit(false)
+    }
+  }
+  const submit = async () => {
+    setClaimNum(airdropDetail.unclaimed.claimable - 50)
+    // const signature = await sign()
+    const signature = ''
+    if (signature) {
+      const res = await claim({
+        address: addressEvm,
+        signature,
+        claimAddress: tonAddress,
+      })
+      if (res) {
+        await trigger({ address: addressEvm })
+        setStep(2)
+      }
+    }
+  }
+  return (
+    <div
+      className={twMerge(
+        'flex w-[17.25rem] flex-col gap-4 text-white',
+        step === 1 ? 'w-full' : 'w-[17.25rem]',
+      )}
+    >
+      <h2 className="text-center text-xl font-bold">
+        {step === 1 ? 'Check the Details!' : 'Succussfully Claimed!'}
+      </h2>
+      {step === 1 ? (
+        <>
+          <div className="claimItem rounded-xl p-3">
+            <Icon
+              icon={ImgAddressIcon}
+              label={
+                <div className="flex flex-col gap-1">
+                  <p className="text-xs text-white/60">$DUCK Deposit Address</p>
+                  <p className="w-[12.75rem] truncate text-sm">{tonAddress}</p>
+                </div>
+              }
+              iconClass="w-10"
+              className=""
+            />
+          </div>
+          <div className="claimItem flex flex-col gap-4 rounded-xl p-3">
+            <ColumnText
+              text="Claim Balance:"
+              icon={ImgDcuk}
+              label={formatNumber(airdropDetail.unclaimed.claimable)}
+              className="font-bold"
+              iconClass="w-[1.125rem]"
+            />
+            <ColumnText
+              text="Claim Fee:"
+              icon={ImgDcuk}
+              label={'50'}
+              className="font-bold"
+              iconClass="w-[1.125rem]"
+            />
+            <ColumnText
+              text="Total:"
+              icon={ImgDcuk}
+              label={
+                airdropDetail.unclaimed.claimable >= 50
+                  ? formatNumber(airdropDetail.unclaimed.claimable - 50)
+                  : 0
+              }
+              className="font-bold text-yellow"
+              iconClass="w-[1.125rem]"
+            />
+          </div>
+        </>
+      ) : (
+        <>
+          <Image src={ImgClaimSucceful} alt="" className="w-full" />
+          <p className="text-center text-xs font-bold leading-[1.125rem]">
+            Your On-Chain Claim request has been
+            <br />
+            submitted.{' '}
+            <span className="text-yellow">
+              {' '}
+              {formatNumber(claimNum)} $DUCK
+            </span>{' '}
+            tokens will be
+            <br />
+            sent to your wallet shortly.
+          </p>
+        </>
+      )}
+
+      {step === 1 && (
+        <Button
+          className="h-[2.625rem] flex-grow rounded-xl bg-yellow text-sm font-semibold text-black"
+          onClick={() => submit()}
+          disabled={airdropDetail.unclaimed.claimable <= 50}
+        >
+          Claim
+        </Button>
+      )}
+      <Button
+        className={twMerge(
+          'h-[2.625rem] flex-grow rounded-xl text-sm font-semibold',
+          step === 1 ? 'bg-[#3D3D3D] text-white' : 'bg-yellow text-black',
+        )}
+        onClick={() => close()}
+      >
+        Close
+      </Button>
+    </div>
+  )
+}
+
+function AirdropSubmit() {
+  const { claimType } = useEvm()
+  return (
+    <div className="relative flex flex-col items-center rounded-xl border border-white/10 bg-[#0D0C00] p-6 md:w-[25.5rem]">
+      {claimType === 'boost' ? <AirdropBoostSubmit /> : <AirdropClainSubmit />}
+    </div>
+  )
+}
+export default function AirdropContent() {
+  // const {
+  //   isSubmit,
+  //   addressEvm,
+  //   setAirdropDetail,
+  //   setCurrentStep,
+  //   setIsSubmit,
+  //   setTonAddress,
+  // } = useEvm()
+  // const { trigger } = useAirdropDetail()
+  // useEffect(() => {
+  //   if (addressEvm) {
+  //     trigger({ address: addressEvm })
+  //   } else {
+  //     setAirdropDetail({
+  //       unclaimed: {
+  //         total: 0,
+  //         claimable: 0,
+  //         available_at_public: 0,
+  //       },
+  //       claimed: {
+  //         total: 0,
+  //         claimed_list: [],
+  //       },
+  //     })
+  //     setCurrentStep(1)
+  //     setIsSubmit(false)
+  //     setTonAddress('')
+  //   }
+  // }, [addressEvm])
+
+  return (
+    <section className="relative w-full pt-24 text-white md:text-left">
+      <div className="mx-4 flex flex-col items-center gap-6 md:mx-0">
+        <AirdropTitle />
+        <AirdropTab />
+        <AirdropDetail />
+        {/* {isSubmit && addressEvm ? <AirdropSubmit /> : <AirdropDetail />} */}
+      </div>
+    </section>
+  )
+}
