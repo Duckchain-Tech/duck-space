@@ -73,3 +73,77 @@ function Tabs({ list, current = 0, onTab }: TabsProps) {
 interface ProjectsProps {
   projects?: Record<string, any>[]
 }
+
+function Projects({ projects }: ProjectsProps) {
+  console.log(projects)
+
+  return (
+    <div
+      className={twMerge(
+        'flex-1',
+        'overflow-hidden rounded-xl md:rounded-es-2xl md:rounded-ss-2xl',
+        'bg-gradient-to-b from-[rgba(34,34,34,1)] to-[rgba(34,34,34,0.4)]',
+        'md:scrollbar-transparent overflow-y-auto',
+      )}
+    >
+      {projects?.map((project, index) => (
+        <div
+          className={twMerge(
+            'relative flex items-center gap-4 px-3 py-5 transition-all duration-300 md:px-6',
+            'after:absolute after:bottom-0 after:left-3 after:right-3 after:border-b after:border-b-[rgba(255,255,255,0.08)] after:md:left-6 after:md:right-6',
+            'hover:bg-[rgba(255,255,255,0.04)]',
+          )}
+          key={index}
+          onClick={() => {
+            window.open(project.action)
+          }}
+        >
+          <div className="relative h-12 w-12 overflow-hidden rounded-full">
+            <Image className="" fill src={project.project_icon} alt="" />
+          </div>
+          <div className="flex-1">
+            <div className="mb-1 flex gap-3">
+              <div className="text-[20px] font-bold leading-[1.5] text-white">
+                {project.project_name}
+              </div>
+              <div className="flex gap-[6px]">
+                {(project.project_state as Record<string, any>[]).map(
+                  (state, idx) => (
+                    <div
+                      className={twMerge(
+                        'relative',
+                        'flex items-center justify-center',
+                        'h-[26px] min-w-[55px] px-2 text-[12px]',
+                        'overflow-hidden rounded-lg',
+                      )}
+                      key={idx}
+                    >
+                      <span
+                        className="absolute bottom-0 left-0 right-0 top-0 opacity-[0.08]"
+                        style={{ backgroundColor: state.color }}
+                      ></span>
+                      <span
+                        className="opacity-80"
+                        style={{ color: state.color }}
+                      >
+                        {state.text}
+                      </span>
+                    </div>
+                  ),
+                )}
+              </div>
+            </div>
+            <div className="text-[12px] leading-[1.5] text-white text-opacity-60">
+              {project.project_content}
+            </div>
+          </div>
+          <div className="hidden md:block">
+            <Button className="h-8 w-[88px] rounded-xl bg-white text-[14px] font-bold text-primary">
+              Explore
+            </Button>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}

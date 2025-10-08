@@ -243,3 +243,137 @@ function Nav({ menuVisible }: NavProps) {
     },
   ]
 
+  return (
+    <nav
+      className={twMerge(
+        'fixed left-0 top-[60px]',
+        'h-full w-full items-center gap-1 px-0 py-2 xl:static xl:!flex xl:rounded-[16px] xl:py-[5px] 2xl:px-1',
+        'text-[14px]',
+        'bg-[rgba(255,255,255,.1)] backdrop-blur-lg xl:bg-transparent xl:backdrop-blur-none',
+      )}
+      style={{ display: menuVisible ? 'block' : 'none' }}
+    >
+      {NAV_LIST.map((item, index) => (
+        <div
+          key={item.name + index}
+          className={twMerge(
+            'group/item transition-all duration-300',
+            'relative cursor-pointer',
+            'rounded-xl',
+            item.active?.includes(pathname)
+              ? 'bg-yellow text-primary'
+              : 'text-white md:hover:bg-[#333333]',
+          )}
+          onClick={item.onClick || wrapJump(item.href)}
+        >
+          <div className="flex h-[56px] items-center px-3 xl:inline-flex xl:h-[40px] xl:justify-center">
+            {item.active?.includes(pathname) && item.activeIcon
+              ? item.activeIcon
+              : item.icon}
+            <span className="ml-1 text-sm font-semibold">{item.name}</span>
+            {item.children?.length && <SvgArrow className="ml-[6px]" />}
+          </div>
+          {item.children?.length && (
+            <div className="top-full z-10 hidden group-hover/item:block xl:absolute xl:left-[10%] xl:min-w-[80%]">
+              <div
+                className={twMerge(
+                  'overflow-hidden rounded-xl py-3 xl:mt-2',
+                  'border border-[#2E2A4A] bg-[#16142AD9] text-white backdrop-blur-lg',
+                )}
+              >
+                {item.children.map((child, idx) => (
+                  <Fragment key={idx}>
+                    <Link
+                      className={twMerge(
+                        'mx-3 flex cursor-pointer items-center justify-start gap-1 whitespace-nowrap rounded px-2 py-2 leading-[1.3] transition-all duration-300',
+                        'hover:bg-[#FFFFFF14]',
+                      )}
+                      href={child.href || ''}
+                      onClick={child.onClick}
+                    >
+                      {child?.icon}
+                      {child.name}
+                    </Link>
+                    {child.children?.map((_child, _idx) => (
+                      <Link
+                        key={_idx}
+                        className={twMerge(
+                          'flex items-center justify-start gap-1 whitespace-nowrap px-3 py-2 pl-6 leading-[1.3] transition-all duration-300',
+                          'text-white/60',
+                          'hover:text-yellow',
+                        )}
+                        href={_child.href || ''}
+                        onClick={_child.onClick}
+                      >
+                        {_child?.icon}
+                        {_child.name}
+                      </Link>
+                    ))}
+                  </Fragment>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+
+      <Social className="absolute bottom-20 left-1/2 -translate-x-1/2 xl:hidden" />
+    </nav>
+  )
+}
+
+function useMenuTrigger() {
+  const [menuVisible, setMenuVisible] = useState(false)
+  const onMenu = () => {
+    setMenuVisible(!menuVisible)
+  }
+
+  const MenuTrigger = (
+    <div
+      className={twMerge(
+        'group w-[44px] cursor-pointer rounded-3xl p-3 xl:hidden',
+        menuVisible && 'visible',
+      )}
+      onClick={onMenu}
+    >
+      <i className="block h-[3px] w-[20px] origin-top-left rounded-full bg-white transition-all group-[.visible]:w-[21px] group-[.visible]:translate-x-1 group-[.visible]:rotate-45"></i>
+      <i className="my-1 block h-[3px] w-[20px] rounded-full bg-white transition-all group-[.visible]:w-0 group-[.visible]:opacity-0"></i>
+      <i className="block h-[3px] w-[20px] origin-bottom-left rounded-full bg-white transition-all group-[.visible]:w-[21px] group-[.visible]:translate-x-1 group-[.visible]:-rotate-45"></i>
+    </div>
+  )
+
+  return { menuVisible, MenuTrigger, setMenuVisible }
+}
+
+function Social({ className }: { className?: string }) {
+  return (
+    <div
+      className={twMerge(
+        'grid flex-shrink-0 grid-cols-[repeat(3,40px)] items-center py-2 xl:h-full xl:gap-1.5 xl:rounded-2xl xl:py-px 2xl:px-3',
+        className,
+      )}
+    >
+      <a
+        className="flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 hover:bg-white/10"
+        href="https://x.com/Duck_Chain"
+        target="_blank"
+      >
+        <SvgTwitter />
+      </a>
+      <a
+        className="flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 hover:bg-white/10"
+        href="https://t.me/DuckChainAnn"
+        target="_blank"
+      >
+        <SvgTelegram />
+      </a>
+      <a
+        className="flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 hover:bg-white/10"
+        href="https://www.youtube.com/@DuckChain-io"
+        target="_blank"
+      >
+        <SvgYoutube />
+      </a>
+    </div>
+  )
+}
