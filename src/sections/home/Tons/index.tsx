@@ -175,3 +175,92 @@ export default function Tons() {
             )}
           >
             Decentralization and the tokenization of assets, knowledge, and
+            behavior
+          </div>
+        </div>
+        <div
+          className={twMerge(
+            'absolute left-[52%] top-[73%] w-[9.059%]',
+            'opacity-0',
+            'group',
+          )}
+          style={
+            rate3 <= 0
+              ? {
+                  opacity: rate2,
+                  left: `${52 + (1 - rate2) * 52}%`,
+                  top: `${73 + (1 - rate2) * 16}%`,
+                }
+              : {
+                  opacity: 1 - rate3,
+                  left: `${52 + rate3 * 52}%`,
+                  top: `${73 + rate3 * 16}%`,
+                }
+          }
+        >
+          <SvgPlanet4 className="w-full" />
+          <SvgPlanetFlag
+            className={twMerge(
+              'absolute left-[45%] top-[-22%] w-[38.235%] transition-all duration-300',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          />
+          <SvgPlanetTrack1
+            className={twMerge(
+              'absolute left-[-33%] top-[19%] w-[162.132%] transition-all duration-300',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          />
+          {/* <div
+            className={twMerge(
+              'absolute transition-all duration-300 left-[50%] top-[100%] -translate-x-1/2',
+              'w-[180%] pt-3 text-center text-[20px] leading-none',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          ></div> */}
+        </div>
+        <div
+          className={twMerge(
+            'absolute left-[31.812%] top-[76%] w-[11.134%]',
+            'opacity-0',
+            'group',
+          )}
+          style={
+            rate3 <= 0
+              ? {
+                  opacity: rate2,
+                  left: `${31.812 - (1 - rate2) * 31.812}%`,
+                  top: `${76 + (1 - rate2) * 40}%`,
+                }
+              : {
+                  opacity: 1 - rate3,
+                  left: `${31.812 - rate3 * 31.812}%`,
+                  top: `${76 + rate3 * 40}%`,
+                }
+          }
+        >
+          <SvgPlanet5 className="w-full" />
+          <SvgPlanetFlag
+            className={twMerge(
+              'absolute left-[45%] top-[-22%] w-[38.235%] transition-all duration-300',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          />
+          <SvgPlanetTrack2
+            className={twMerge(
+              'absolute left-[-32%] top-[28%] w-[163.348%] transition-all duration-300',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          />
+          <div
+            className={twMerge(
+              'absolute left-[50%] top-[100%] -translate-x-1/2 transition-all duration-300',
+              'w-[200%] pt-3 text-center text-[20px] leading-none',
+              'opacity-0 group-hover:opacity-100',
+            )}
+          ></div>
+        </div>
+      </div>
+    </section>
+  )
+}

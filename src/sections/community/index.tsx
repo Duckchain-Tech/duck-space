@@ -53,3 +53,49 @@ export default function Masthead() {
             className="mb-4 text-[1.125rem] font-semibold leading-none text-white/60 md:mb-10 md:text-[1.5rem] xl:text-[1.8rem] 3xl:text-[2rem]"
           />
 
+          <div className="flex items-center justify-center gap-4">
+            <div
+              className="flex h-[2.5rem] w-[9rem] cursor-pointer items-center justify-center gap-1 rounded-xl bg-[#28A7E7] shadow-[3px_3px_0px_0px_#0000004D] transition-all duration-300 hover:bg-[#50C3FA] md:h-[3.25rem] md:w-[12.875rem]"
+              onClick={() => window.open('https://t.me/DuckChain_io', '_blank')}
+            >
+              <div className="w-6">
+                <SvgTelegram />
+              </div>
+              <div className="text-xs font-bold md:text-base">
+                Join Telegram
+              </div>
+            </div>
+            <div
+              className="flex h-[2.5rem] w-[9rem] cursor-pointer items-center justify-center gap-1 rounded-xl border-[1.5px] border-black bg-white shadow-[3px_3px_0px_0px_#0000004D] transition-all duration-300 hover:bg-[#E5E5E5] md:h-[3.25rem] md:w-[12.875rem]"
+              onClick={() => window.open('https://x.com/Duck_Chain', '_blank')}
+            >
+              <div className="w-6">
+                <SvgX />
+              </div>
+              <div className="text-xs font-bold md:text-base">
+                Follow on Twitter
+              </div>
+            </div>
+          </div>
+        </FadeInCard>
+
+        {/* Satellite */}
+        <FadeInCard
+          delay={300}
+          className={twMerge(
+            'absolute bottom-[32%] left-[60%]',
+            'md:bottom-[32%] md:left-[50%]',
+            'lg:bottom-[32%] lg:left-[30%]',
+            '2xl:bottom-[22%] 2xl:left-[26%]',
+            '3xl:bottom-[12%] 3xl:left-[24%]',
+            'animate-duck',
+          )}
+        >
+          <SvgSatellite />
+        </FadeInCard>
+
+        <div className="absolute -bottom-[74px] left-0 z-20 h-20 w-full bg-[#15142A]/60 backdrop-blur-[1px]"></div>
+      </div>
+    </section>
+  )
+}
